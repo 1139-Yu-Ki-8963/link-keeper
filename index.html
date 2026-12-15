@@ -288,6 +288,19 @@
     color: var(--text-tertiary);
   }
 
+  .tag-status {
+    border: 1px dashed var(--chip-border);
+    color: var(--text-secondary, inherit);
+    border-radius: 999px;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    background: transparent;
+  }
+  .tag-status.adopted {
+    border-style: solid;
+    border-color: var(--chip-active-bg);
+    font-weight: 600;
+  }
   .tag-clickable {
     cursor: pointer;
     background: none;
@@ -549,6 +562,12 @@
         </div>
 
         <div class="filter-section">
+          <h3>取り込み状況 <span class="selected-count-badge" id="badge-status">0</span></h3>
+          <p class="filter-subgroup-label">自分のスキル・規約への取り込み</p>
+          <div class="chip-group" id="filter-statuses"></div>
+        </div>
+
+        <div class="filter-section">
           <h3>種類 <span class="selected-count-badge" id="badge-type">0</span></h3>
           <div class="chip-group" id="filter-types"></div>
         </div>
@@ -624,6 +643,10 @@ const VOCAB = {
     "コンテキストエンジニアリング",
     "ナレッジ管理",
     "プロジェクト管理"
+  ],
+  "statuses": [
+    "取り込み済み",
+    "未検証"
   ]
 };
 
@@ -643,6 +666,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -662,6 +686,7 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -682,6 +707,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -702,6 +728,7 @@ const RESOURCES = [
       "コード品質"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -721,6 +748,7 @@ const RESOURCES = [
       "コード品質"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -738,6 +766,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -755,6 +784,7 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -774,6 +804,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -791,6 +822,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -810,6 +842,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -827,6 +860,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -842,6 +876,7 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -857,6 +892,7 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -878,6 +914,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -897,6 +934,7 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -916,6 +954,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -934,6 +973,7 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -953,6 +993,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -973,6 +1014,7 @@ const RESOURCES = [
       "PRレビュー"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -990,6 +1032,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1005,6 +1048,7 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1022,6 +1066,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1039,6 +1084,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1057,6 +1103,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1072,6 +1119,7 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1089,6 +1137,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1104,6 +1153,7 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1119,6 +1169,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1136,6 +1187,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1153,6 +1205,7 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1168,6 +1221,7 @@ const RESOURCES = [
       "システム設計"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1183,6 +1237,7 @@ const RESOURCES = [
       "システム思考"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1198,6 +1253,7 @@ const RESOURCES = [
       "PRレビュー"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1214,6 +1270,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1229,6 +1286,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1248,6 +1306,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1264,6 +1323,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1284,6 +1344,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1299,6 +1360,7 @@ const RESOURCES = [
       "コンテキストエンジニアリング"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1320,6 +1382,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1340,6 +1403,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1359,6 +1423,7 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1377,6 +1442,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1393,6 +1459,7 @@ const RESOURCES = [
       "PRレビュー"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1413,6 +1480,7 @@ const RESOURCES = [
       "コード品質"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1432,6 +1500,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1449,6 +1518,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1465,6 +1535,7 @@ const RESOURCES = [
       "ナレッジ管理"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1485,6 +1556,7 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1505,6 +1577,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1523,6 +1596,7 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1541,6 +1615,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1562,6 +1637,7 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
   },
   {
@@ -1577,7 +1653,112 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
+    "status": "",
     "isMigrated": true
+  },
+  {
+    "title": "claude-session-triage",
+    "url": "https://github.com/chaenmasahiro0425/claude-session-triage",
+    "description": "Claudeデスクトップアプリのセッションを15分おきに見回り、名前の先頭の絵文字で「誰の番か」を表すスキル",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "自動化"
+    ],
+    "date": "2026-12-15",
+    "status": "取り込み済み",
+    "isMigrated": false
+  },
+  {
+    "title": "e2e-inc/e2e",
+    "url": "https://github.com/e2e-inc/e2e",
+    "description": "Web・モバイルアプリ向けのE2Eテストフレームワーク。自然言語で目標を書くとエージェントがアプリを操作して達成を目指す",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [],
+    "mechanisms": [],
+    "themes": [
+      "テスト"
+    ],
+    "date": "2026-12-15",
+    "status": "取り込み済み",
+    "isMigrated": false
+  },
+  {
+    "title": "cursor/plugins pstack/skills/poteto-mode",
+    "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+    "description": "cursor/plugins の pstack にあるスキル poteto-mode。SKILL.md・worker.md・playbooks などを収録（本文は未確認）",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [],
+    "date": "2026-12-15",
+    "status": "取り込み済み",
+    "isMigrated": false
+  },
+  {
+    "title": "sample-reverse-spec-flow",
+    "url": "https://github.com/aws-samples/sample-reverse-spec-flow",
+    "description": "既存のソースコードをAIエージェントが参照しやすい仕様書へ変換するワークフロー。各記述に根拠のコード位置を示し、別の検証エージェントが確認する",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [],
+    "mechanisms": [
+      "Workflow"
+    ],
+    "themes": [
+      "ドキュメント改善"
+    ],
+    "date": "2026-12-15",
+    "status": "未検証",
+    "isMigrated": false
+  },
+  {
+    "title": "u-ichi/agent-plugins",
+    "url": "https://github.com/u-ichi/agent-plugins",
+    "description": "Claude Code と Agent Plugins の両形式で提供される、AIエージェント向けプラグイン集",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [],
+    "themes": [],
+    "date": "2026-12-15",
+    "status": "未検証",
+    "isMigrated": false
+  },
+  {
+    "title": "natural-japanese",
+    "url": "https://github.com/coji/natural-japanese",
+    "description": "AIが書いた仕事の日本語を読みやすく自然に直す Agent Skill。議事録・レポート・技術記事・PR説明文の作成にも使える",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "ドキュメント改善"
+    ],
+    "date": "2026-12-15",
+    "status": "未検証",
+    "isMigrated": false
   }
 ];
 /*CATALOG-DATA-END*/
@@ -1603,6 +1784,7 @@ function toggleTheme() {
 // 絞り込み軸の定義。state のキー・URL クエリキー・チップ生成先を1箇所にまとめる。
 const AXES = [
   { key: 'category', containerId: 'filter-categories', badgeId: 'badge-category', vocabKey: 'categories', matchField: 'category', multi: false, big: true },
+  { key: 'status', containerId: 'filter-statuses', badgeId: 'badge-status', vocabKey: 'statuses', matchField: 'status', multi: false },
   { key: 'type', containerId: 'filter-types', badgeId: 'badge-type', vocabKey: 'types', matchField: 'type', multi: false },
   { key: 'tool', containerId: 'filter-tools', badgeId: 'badge-tool', vocabKey: 'tools', matchField: 'tools', multi: true },
   { key: 'mechanism', containerId: 'filter-mechanisms', badgeId: 'badge-mechanism', vocabKey: 'mechanisms', matchField: 'mechanisms', multi: true },
@@ -1612,7 +1794,7 @@ const AXES = [
 const PAGE_SIZE = 30;
 const FRESHNESS_THRESHOLD_MS = 90 * 24 * 60 * 60 * 1000; // 90日
 
-const state = { category: null, type: null, tool: null, mechanism: null, theme: null, keyword: '', visibleCount: PAGE_SIZE };
+const state = { category: null, status: null, type: null, tool: null, mechanism: null, theme: null, keyword: '', visibleCount: PAGE_SIZE };
 
 let searchDebounceTimer = null;
 
@@ -1736,7 +1918,7 @@ function updateChips() {
     });
   });
   const clearBtn = document.getElementById('clear-filters');
-  clearBtn.style.display = (state.category || state.type || state.tool || state.mechanism || state.theme || state.keyword) ? '' : 'none';
+  clearBtn.style.display = (state.category || state.status || state.type || state.tool || state.mechanism || state.theme || state.keyword) ? '' : 'none';
 }
 
 function applyFilters() {
@@ -1787,6 +1969,7 @@ function renderResources(list) {
       <div class="tags">
         <span class="tag-outlined">${esc(r.category)}</span>
         <span class="tag-filled">${esc(r.type)}</span>
+        ${r.status ? `<button type="button" class="tag-status tag-clickable${r.status === '取り込み済み' ? ' adopted' : ''}" data-axis="status" data-value="${esc(r.status)}">${esc(r.status)}</button>` : ''}
         ${(r.tools || []).map(t => `<button type="button" class="tag-subtle tag-clickable" data-axis="tool" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
         ${(r.mechanisms || []).map(m => `<button type="button" class="tag-subtle tag-clickable" data-axis="mechanism" data-value="${esc(m)}">${esc(m)}</button>`).join('')}
         ${(r.themes || []).map(t => `<button type="button" class="tag-subtle tag-clickable" data-axis="theme" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
@@ -1815,7 +1998,7 @@ function renderResources(list) {
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
 function clearAll() {
-  state.category = null; state.type = null; state.tool = null; state.mechanism = null; state.theme = null;
+  state.category = null; state.status = null; state.type = null; state.tool = null; state.mechanism = null; state.theme = null;
   state.visibleCount = PAGE_SIZE;
   applyFilters();
   syncUrl(false);
