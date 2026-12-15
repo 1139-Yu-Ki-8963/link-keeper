@@ -251,9 +251,11 @@ function main() {
 
   validateResources({ categories, types, tools, mechanisms, themes, statuses, resources });
 
-  const vocab = { categories, types, tools, mechanisms, themes, statuses };
+  const vocab = { categories, types, tools, mechanisms, themes };
+  // 取り込み状況は持ち主の記録なので、公開の画面のデータには埋め込まない。
+  const published = resources.map(({ status, ...rest }) => rest);
 
-  const dataBlock = `const VOCAB = ${JSON.stringify(vocab, null, 2)};\n\nconst RESOURCES = ${JSON.stringify(resources, null, 2)};`;
+  const dataBlock = `const VOCAB = ${JSON.stringify(vocab, null, 2)};\n\nconst RESOURCES = ${JSON.stringify(published, null, 2)};`;
 
   const html = readFileSync(indexPath, "utf-8");
   const startIdx = html.indexOf(START_MARKER);

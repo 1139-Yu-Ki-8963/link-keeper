@@ -4,515 +4,130 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Link Keeper</title>
-<meta name="description" content="Claude Code・AIエージェント活用の記事・リポジトリ・ツールを蓄積し、絞り込み・検索できるリソースカタログ。">
+<meta name="description" content="Claude Code・AIエージェント活用の記事・リポジトリなどを蓄積し、使う仕組みと言葉で探せるリソースカタログ。">
 <meta property="og:title" content="Link Keeper">
-<meta property="og:description" content="Claude Code・AIエージェント活用の記事・リポジトリ・ツールを蓄積し、絞り込み・検索できるリソースカタログ。">
+<meta property="og:description" content="Claude Code・AIエージェント活用の記事・リポジトリなどを蓄積し、使う仕組みと言葉で探せるリソースカタログ。">
 <meta property="og:type" content="website">
 <script>
   (function() {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'dark' || saved === 'light') {
-      document.documentElement.dataset.theme = saved;
-    }
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
   })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #fafafa;
-    --bg-card: #fff;
-    --text: #18181b;
-    --text-secondary: #52525b;
-    --text-tertiary: #71717a;
-    --border: #e4e4e7;
-    --accent: #2563eb;
-    --chip-active-bg: #18181b;
-    --chip-active-text: #fff;
-    --chip-border: #d4d4d8;
-    --memo-bg: #fffbeb;
-    --memo-text: #92400e;
+    --bg: #fafafa; --bg-card: #fff; --text: #18181b; --text-secondary: #52525b; --text-tertiary: #71717a;
+    --border: #e4e4e7; --accent: #2563eb; --chip-active-bg: #18181b; --chip-active-text: #fff;
+    --chip-border: #d4d4d8; --memo-bg: #fffbeb; --memo-text: #92400e;
   }
-
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #09090b;
-      --bg-card: #18181b;
-      --text: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-tertiary: #9ca3af;
-      --border: #27272a;
-      --accent: #60a5fa;
-      --chip-active-bg: #fafafa;
-      --chip-active-text: #18181b;
-      --chip-border: #3f3f46;
-      --memo-bg: #422006;
-      --memo-text: #fbbf24;
+      --bg: #09090b; --bg-card: #18181b; --text: #fafafa; --text-secondary: #a1a1aa; --text-tertiary: #9ca3af;
+      --border: #27272a; --accent: #60a5fa; --chip-active-bg: #fafafa; --chip-active-text: #18181b;
+      --chip-border: #3f3f46; --memo-bg: #422006; --memo-text: #fbbf24;
     }
   }
-
-  :root[data-theme="light"] {
-    --bg: #fafafa;
-    --bg-card: #fff;
-    --text: #18181b;
-    --text-secondary: #52525b;
-    --text-tertiary: #71717a;
-    --border: #e4e4e7;
-    --accent: #2563eb;
-    --chip-active-bg: #18181b;
-    --chip-active-text: #fff;
-    --chip-border: #d4d4d8;
-    --memo-bg: #fffbeb;
-    --memo-text: #92400e;
-  }
-
   :root[data-theme="dark"] {
-    --bg: #09090b;
-    --bg-card: #18181b;
-    --text: #fafafa;
-    --text-secondary: #a1a1aa;
-    --text-tertiary: #9ca3af;
-    --border: #27272a;
-    --accent: #60a5fa;
-    --chip-active-bg: #fafafa;
-    --chip-active-text: #18181b;
-    --chip-border: #3f3f46;
-    --memo-bg: #422006;
-    --memo-text: #fbbf24;
+    --bg: #09090b; --bg-card: #18181b; --text: #fafafa; --text-secondary: #a1a1aa; --text-tertiary: #9ca3af;
+    --border: #27272a; --accent: #60a5fa; --chip-active-bg: #fafafa; --chip-active-text: #18181b;
+    --chip-border: #3f3f46; --memo-bg: #422006; --memo-text: #fbbf24;
   }
 
   * { box-sizing: border-box; }
-
+  [hidden] { display: none !important; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.6;
   }
-
-  .container {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .layout {
-    display: flex;
-    gap: 2rem;
-    max-width: 1120px;
-    margin: 1.5rem auto 0;
-    padding: 0 1.5rem 3rem;
-  }
-
-  .sidebar {
-    width: 280px;
-    flex-shrink: 0;
-    position: sticky;
-    top: 1rem;
-    align-self: flex-start;
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
-  }
-
-  .main {
-    flex: 1;
-    min-width: 0;
-  }
-
-  @media (max-width: 768px) {
-    .layout {
-      flex-direction: column;
-    }
-    .sidebar {
-      width: 100%;
-      position: static;
-      max-height: none;
-    }
-  }
-
-  .filter-section {
-    margin-bottom: 1.5rem;
-  }
-
-  .filter-section h3 {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--text);
-    margin: 0 0 0.5rem;
-  }
-
-  .filter-subgroup {
-    margin-bottom: 0.75rem;
-  }
-
-  .filter-subgroup-label {
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    margin: 0 0 0.375rem;
-  }
-
-  .chip-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .chip {
-    display: inline-block;
-    padding: 0.25rem 0.625rem;
-    border-radius: 9999px;
-    border: 1px solid var(--chip-border);
-    background: var(--bg-card);
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .chip:hover {
-    border-color: var(--text-secondary);
-  }
-
-  .chip.active {
-    background: var(--chip-active-bg);
-    color: var(--chip-active-text);
-    border-color: var(--chip-active-bg);
-  }
-
-  .chip.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    text-decoration: line-through;
-  }
-
-  .chip-big {
-    padding: 0.375rem 1rem;
-    font-size: 0.875rem;
-  }
-
-  details > summary {
-    cursor: pointer;
-    list-style: none;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-
-  details > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  #clear-filters {
-    display: none;
-    align-items: center;
-    gap: 0.25rem;
-    width: auto;
-    padding: 0.375rem 0.75rem;
-    border-radius: 0.375rem;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text-secondary);
-    font-size: 0.8125rem;
-    cursor: pointer;
-    margin-bottom: 0.75rem;
-  }
-
-  .and-note {
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    margin: 0 0 0.75rem;
-  }
-
-  .selected-count-badge {
-    background: var(--chip-active-bg);
-    color: var(--chip-active-text);
-    border-radius: 9999px;
-    font-size: 0.6875rem;
-    padding: 0.0625rem 0.4375rem;
-    font-weight: 700;
-  }
-
-  #resources {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
-  }
-
-  @media (max-width: 768px) {
-    #resources {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .resource-card {
-    padding: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    background: var(--bg-card);
-  }
-
-  .resource-card .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-    margin-bottom: 0.375rem;
-    font-size: 0.6875rem;
-  }
-
-  .tag-outlined,
-  .tag-filled,
-  .tag-subtle {
-    display: inline-block;
-    padding: 0.125rem 0.5rem;
-    border-radius: 0.25rem;
-  }
-
-  .tag-outlined {
-    border: 1px solid var(--text);
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .tag-filled {
-    background: var(--text);
-    color: var(--bg-card);
-    font-weight: 500;
-  }
-
-  .tag-subtle {
-    border: 1px solid var(--chip-border);
-    color: var(--text-tertiary);
-  }
-
-  .tag-status {
-    border: 1px dashed var(--chip-border);
-    color: var(--text-secondary, inherit);
-    border-radius: 999px;
-    padding: 0.125rem 0.5rem;
-    font-size: 0.75rem;
-    background: transparent;
-  }
-  .tag-status.adopted {
-    border-style: solid;
-    border-color: var(--chip-active-bg);
-    font-weight: 600;
-  }
-  .tag-clickable {
-    cursor: pointer;
-    background: none;
-    font: inherit;
-  }
-
-  .tag-clickable:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .freshness-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.1875rem;
-    background: var(--memo-bg);
-    color: var(--memo-text);
-    border-radius: 0.25rem;
-    padding: 0.09375rem 0.4375rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-  }
-
-  .resource-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    font-size: 1rem;
-    font-weight: 600;
-  }
-
-  .resource-desc {
-    margin: 0.375rem 0 0;
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-  }
-
-  .resource-memo {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin: 0.5rem 0 0;
-    background: var(--memo-bg);
-    color: var(--memo-text);
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.375rem;
-    font-size: 0.875rem;
-  }
-
-  .resource-url {
-    display: block;
-    margin-top: 0.375rem;
-    color: var(--text-tertiary);
-    font-size: 0.75rem;
-    word-break: break-all;
-  }
-
-  .load-more-btn {
-    margin-top: 1rem;
-    width: 100%;
-    padding: 0.625rem;
-    border-radius: 0.375rem;
-    border: 1px dashed var(--chip-border);
-    background: var(--bg-card);
-    color: var(--text-secondary);
-    font-size: 0.8125rem;
-    cursor: pointer;
-  }
-
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
   .material-symbols-outlined {
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
-    font-size: 1rem;
-    vertical-align: middle;
+    font-size: 1rem; vertical-align: middle;
   }
 
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 0;
-  }
-
-  .header-title { flex-shrink: 0; }
-  .header-title h1 { font-size: 1.125rem; font-weight: 700; color: var(--text); }
-  .header-title p { font-size: 0.75rem; color: var(--text-tertiary); }
-
-  .app-sort-label {
-    margin-left: 0.5rem;
-  }
-
-  .header-search {
-    position: relative;
-    flex: 1;
-    max-width: 28rem;
-    margin-left: auto;
-  }
-
+  .site-header { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .header-inner { display: flex; align-items: center; gap: 1rem; padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .header-title h1 { margin: 0; font-size: 1.125rem; }
+  .header-title p { margin: 0; font-size: 0.75rem; color: var(--text-tertiary); }
+  .header-search { position: relative; flex: 1; max-width: 32rem; margin-left: auto; }
   .header-search-icon {
-    position: absolute;
-    left: 0.625rem;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.125rem;
-    color: var(--text-tertiary);
-    pointer-events: none;
+    position: absolute; left: 0.625rem; top: 50%; transform: translateY(-50%);
+    font-size: 1.125rem; color: var(--text-tertiary); pointer-events: none;
   }
-
   .header-search input {
-    width: 100%;
-    padding: 0.5rem 0.75rem 0.5rem 2.25rem;
-    border: 1px solid var(--input-border, var(--chip-border));
-    border-radius: 9999px;
-    background: var(--bg-card);
-    color: var(--text);
-    font-size: 1rem;
-    outline: none;
+    width: 100%; padding: 0.5rem 0.75rem 0.5rem 2.25rem; border: 1px solid var(--chip-border);
+    border-radius: 9999px; background: var(--bg-card); color: var(--text); font-size: 1rem; outline: none;
   }
-
   .header-search input:focus { border-color: var(--accent); }
-
   #theme-toggle {
-    border: 1px solid var(--chip-border);
-    background: var(--bg-card);
-    color: var(--text);
-    border-radius: 9999px;
-    width: 2.75rem;
-    height: 2.75rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 2.75rem; height: 2.75rem; border: 1px solid var(--chip-border); border-radius: 9999px;
+    background: var(--bg-card); color: var(--text); cursor: pointer;
   }
 
-  .filter-toggle {
-    display: none;
+  .filters { padding-top: 1rem; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  #filter-themes { margin-top: 0.625rem; padding-left: 0.75rem; border-left: 3px solid var(--border); }
+  .chip {
+    padding: 0.375rem 0.875rem; border-radius: 9999px; border: 1px solid var(--chip-border);
+    background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 0.8125rem; cursor: pointer;
+  }
+  .chip:hover:not(:disabled) { border-color: var(--text-secondary); }
+  .chip.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
+  .chip:disabled { opacity: 0.4; cursor: default; }
+  .chip .n { margin-left: 0.375rem; font-size: 0.6875rem; opacity: 0.7; }
+  .text-btn {
+    margin-top: 0.625rem; padding: 0.375rem 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem;
+    background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 0.8125rem; cursor: pointer;
   }
 
-  .filter-badge {
-    background: var(--chip-active-bg);
-    color: var(--chip-active-text);
-    border-radius: 9999px;
-    font-size: 0.6875rem;
-    padding: 0.125rem 0.5rem;
-    font-weight: 700;
+  main.container { padding-top: 1rem; padding-bottom: 3rem; }
+  #resources { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 1rem; }
+  .resource-card {
+    display: flex; flex-direction: column; min-width: 0; padding: 1rem;
+    border: 1px solid var(--border); border-radius: 0.5rem; background: var(--bg-card);
+  }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin-bottom: 0.5rem; font-size: 0.6875rem; }
+  .tag { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 0.25rem; border: 1px solid var(--chip-border); color: var(--text-tertiary); background: none; font: inherit; }
+  .tag.mech { border-color: var(--text); color: var(--text); font-weight: 600; }
+  button.tag { cursor: pointer; }
+  button.tag:hover { border-color: var(--accent); color: var(--accent); }
+  .freshness-badge { background: var(--memo-bg); color: var(--memo-text); border-radius: 0.25rem; padding: 0.125rem 0.5rem; font-weight: 600; }
+  .resource-title { color: var(--accent); text-underline-offset: 4px; font-weight: 600; overflow-wrap: anywhere; }
+  .resource-desc { margin: 0.375rem 0 0; color: var(--text-secondary); font-size: 0.875rem; }
+  .resource-memo { margin: 0.5rem 0 0; padding: 0.5rem 0.75rem; border-radius: 0.375rem; background: var(--memo-bg); color: var(--memo-text); font-size: 0.875rem; }
+  .card-foot { display: flex; align-items: flex-end; gap: 0.75rem; margin-top: auto; padding-top: 0.75rem; }
+  .resource-url { flex: 1; min-width: 0; color: var(--text-tertiary); font-size: 0.75rem; word-break: break-all; }
+  .copy-btn {
+    flex-shrink: 0; min-width: 8.5rem; padding: 0.375rem 0.75rem; border: 1px solid var(--chip-border); border-radius: 0.375rem;
+    background: var(--bg); color: var(--text); font: inherit; font-size: 0.8125rem; cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--accent); }
+  .empty { grid-column: 1 / -1; padding: 2rem 0; text-align: center; color: var(--text-tertiary); }
+  .load-more-btn {
+    margin-top: 1rem; width: 100%; padding: 0.625rem; border-radius: 0.375rem; border: 1px dashed var(--chip-border);
+    background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 0.8125rem; cursor: pointer;
+  }
+
+  #theme-select {
+    display: none; width: 100%; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; border: 1px solid var(--chip-border);
+    border-radius: 0.5rem; background: var(--bg-card); color: var(--text); font: inherit; font-size: 1rem;
   }
 
   @media (max-width: 768px) {
-    .filter-toggle {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .filter-toggle-chevron {
-      margin-left: auto;
-      transition: transform 0.2s;
-    }
-
-    .filter-body {
-      display: none;
-    }
-
-    .filter-body.open {
-      display: block;
-    }
-
-    .header-inner {
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding: 0.625rem 0;
-    }
-    .header-title { order: 1; }
+    #filter-groups { display: grid; grid-template-columns: 1fr 1fr; }
+    #filter-groups .chip { display: flex; align-items: center; justify-content: space-between; min-width: 0; padding: 0.375rem 0.5rem; border-radius: 0.5rem; text-align: left; font-size: 0.75rem; white-space: nowrap; }
+    #filter-themes { display: none; }
+    #theme-select { display: block; }
+    .header-inner { flex-wrap: wrap; gap: 0.5rem; }
     #theme-toggle { order: 2; margin-left: auto; }
     .header-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
   }
-
-  /* タップ操作端末（指先操作）ではタップ領域を WCAG 推奨の 44px 以上へ拡大する。
-     デスクトップ（マウス等の高精度ポインタ）の見た目は変えない。 */
-  @media (pointer: coarse) {
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0.5rem 0.875rem;
-    }
-
-    .tag-clickable {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0.375rem 0.75rem;
-    }
+  @media (pointer: coarse), (max-width: 768px) {
+    .chip, .copy-btn, .text-btn, button.tag { min-height: 44px; }
   }
 </style>
 </head>
@@ -526,75 +141,29 @@
     <div class="container header-inner">
       <div class="header-title">
         <h1>Link Keeper</h1>
-        <p>
-          <span id="count" aria-live="polite"></span>
-          <span class="app-sort-label">並び順: 登録順</span>
-        </p>
+        <p><span id="count" aria-live="polite"></span> · 新しい順</p>
       </div>
       <div class="header-search">
         <span class="material-symbols-outlined header-search-icon">search</span>
-        <input type="search" id="search" placeholder="タイトル・説明で検索" aria-label="タイトル・説明で検索">
+        <input type="search" id="search" placeholder="言葉で検索" aria-label="言葉で検索">
       </div>
-      <button id="theme-toggle" aria-label="テーマ切り替え" title="ダーク/ライト切り替え">
+      <button id="theme-toggle" type="button" aria-label="テーマ切り替え" title="ダーク/ライト切り替え">
         <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
       </button>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <button id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-body">
-        <span class="material-symbols-outlined">filter_list</span>
-        絞り込み
-        <span id="filter-badge" class="filter-badge" hidden>0</span>
-        <span class="material-symbols-outlined filter-toggle-chevron">expand_more</span>
-      </button>
-      <div id="filter-body" class="filter-body">
-        <button id="clear-filters" onclick="clearAll()">
-          <span class="material-symbols-outlined" style="font-size:0.875rem">close</span>
-          すべてクリア
-        </button>
-        <p class="and-note">※各軸は AND 条件で絞り込みます</p>
+  <nav class="container filters" aria-label="Claude Code の何に使うか">
+    <div class="chip-group" id="filter-groups"></div>
+    <div class="chip-group" id="filter-themes" hidden></div>
+    <select id="theme-select" aria-label="テーマで絞る" hidden></select>
+    <button type="button" class="text-btn" id="clear-filters" hidden>すべてクリア</button>
+  </nav>
 
-        <div class="filter-section">
-          <h3>大カテゴリ <span class="selected-count-badge" id="badge-category">0</span></h3>
-          <div class="chip-group" id="filter-categories"></div>
-        </div>
-
-        <div class="filter-section">
-          <h3>取り込み状況 <span class="selected-count-badge" id="badge-status">0</span></h3>
-          <p class="filter-subgroup-label">自分のスキル・規約への取り込み</p>
-          <div class="chip-group" id="filter-statuses"></div>
-        </div>
-
-        <div class="filter-section">
-          <h3>種類 <span class="selected-count-badge" id="badge-type">0</span></h3>
-          <div class="chip-group" id="filter-types"></div>
-        </div>
-
-        <div class="filter-section">
-          <h3>対象ツール <span class="selected-count-badge" id="badge-tool">0</span></h3>
-          <div class="chip-group" id="filter-tools"></div>
-        </div>
-
-        <div class="filter-section">
-          <h3>仕組み <span class="selected-count-badge" id="badge-mechanism">0</span></h3>
-          <p class="filter-subgroup-label">Claude Code 構成要素</p>
-          <div class="chip-group" id="filter-mechanisms"></div>
-        </div>
-
-        <div class="filter-section">
-          <h3>テーマ <span class="selected-count-badge" id="badge-theme">0</span></h3>
-          <div class="chip-group" id="filter-themes"></div>
-        </div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <div id="resources"></div>
-      <button id="load-more" class="load-more-btn" onclick="loadMore()" hidden></button>
-    </main>
-  </div>
+  <main class="container">
+    <div id="resources"></div>
+    <button type="button" id="load-more" class="load-more-btn" hidden></button>
+  </main>
 
 <script>
 /*CATALOG-DATA-START*/
@@ -643,10 +212,6 @@ const VOCAB = {
     "コンテキストエンジニアリング",
     "ナレッジ管理",
     "プロジェクト管理"
-  ],
-  "statuses": [
-    "取り込み済み",
-    "未検証"
   ]
 };
 
@@ -666,7 +231,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -686,7 +250,6 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -707,7 +270,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -728,7 +290,6 @@ const RESOURCES = [
       "コード品質"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -748,7 +309,6 @@ const RESOURCES = [
       "コード品質"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -766,7 +326,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -784,7 +343,6 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -804,7 +362,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -822,7 +379,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -842,7 +398,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -860,7 +415,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -876,7 +430,6 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -892,7 +445,6 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -914,7 +466,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -934,7 +485,6 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -954,7 +504,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -973,7 +522,6 @@ const RESOURCES = [
       "チーム・CI"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -993,7 +541,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1014,7 +561,6 @@ const RESOURCES = [
       "PRレビュー"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1032,7 +578,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1048,7 +593,6 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1066,7 +610,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1084,7 +627,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1103,7 +645,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1119,7 +660,6 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1137,7 +677,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1153,7 +692,6 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1169,7 +707,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1187,7 +724,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1205,7 +741,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1221,7 +756,6 @@ const RESOURCES = [
       "システム設計"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1237,7 +771,6 @@ const RESOURCES = [
       "システム思考"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1253,7 +786,6 @@ const RESOURCES = [
       "PRレビュー"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1270,7 +802,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1286,7 +817,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1306,7 +836,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1323,7 +852,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1344,7 +872,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1360,7 +887,6 @@ const RESOURCES = [
       "コンテキストエンジニアリング"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1382,7 +908,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1403,7 +928,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1423,7 +947,6 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1442,7 +965,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1459,7 +981,6 @@ const RESOURCES = [
       "PRレビュー"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1480,7 +1001,6 @@ const RESOURCES = [
       "コード品質"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1500,7 +1020,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1518,7 +1037,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1535,7 +1053,6 @@ const RESOURCES = [
       "ナレッジ管理"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1556,7 +1073,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1577,7 +1093,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1596,7 +1111,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1615,7 +1129,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1637,7 +1150,6 @@ const RESOURCES = [
       "開発環境"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1653,7 +1165,6 @@ const RESOURCES = [
       "デザイン"
     ],
     "date": "2026-07-17",
-    "status": "",
     "isMigrated": true
   },
   {
@@ -1673,7 +1184,6 @@ const RESOURCES = [
       "自動化"
     ],
     "date": "2026-12-15",
-    "status": "取り込み済み",
     "isMigrated": false
   },
   {
@@ -1689,7 +1199,6 @@ const RESOURCES = [
       "テスト"
     ],
     "date": "2026-12-15",
-    "status": "取り込み済み",
     "isMigrated": false
   },
   {
@@ -1705,7 +1214,6 @@ const RESOURCES = [
     ],
     "themes": [],
     "date": "2026-12-15",
-    "status": "取り込み済み",
     "isMigrated": false
   },
   {
@@ -1723,7 +1231,6 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-12-15",
-    "status": "未検証",
     "isMigrated": false
   },
   {
@@ -1739,7 +1246,6 @@ const RESOURCES = [
     "mechanisms": [],
     "themes": [],
     "date": "2026-12-15",
-    "status": "未検証",
     "isMigrated": false
   },
   {
@@ -1757,11 +1263,209 @@ const RESOURCES = [
       "ドキュメント改善"
     ],
     "date": "2026-12-15",
-    "status": "未検証",
     "isMigrated": false
   }
 ];
 /*CATALOG-DATA-END*/
+
+// 「Claude Code の何に使うか」のボタン。蓄積簿の「仕組み」の列から決める。
+const OTHER = 'そのほかの開発の知識';
+const GROUPS = [
+  { name: 'Skills', match: ['Skills'] },
+  { name: 'Hooks', match: ['Hooks'] },
+  { name: 'Rules・CLAUDE.md', match: ['Rules', 'CLAUDE.md'] },
+  { name: 'Agents・Workflow', match: ['Agents', 'Workflow'] },
+  { name: 'MCP', match: ['MCP'] },
+  { name: OTHER, match: [] },
+];
+
+const PAGE_SIZE = 30;
+const FRESHNESS_THRESHOLD_MS = 90 * 24 * 60 * 60 * 1000;
+
+// 登録日の新しい順。同じ日は蓄積簿の下の行を先にする。
+const SORTED = RESOURCES.slice().reverse().sort((a, b) => b.date.localeCompare(a.date));
+
+const state = { group: null, theme: null, keyword: '', visibleCount: PAGE_SIZE };
+let searchDebounceTimer = null;
+
+const $ = id => document.getElementById(id);
+
+// 全角・半角の表記ゆれを吸収してから比較する。
+function normalize(s) {
+  return (s || '').normalize('NFKC').toLowerCase();
+}
+
+function inGroup(r, name) {
+  if (!name) return true;
+  if (name === OTHER) return r.mechanisms.length === 0;
+  return GROUPS.find(g => g.name === name).match.some(m => r.mechanisms.includes(m));
+}
+
+function matchesKeyword(r, keyword) {
+  const words = normalize(keyword).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const text = normalize([r.title, r.description, r.memo, r.url, r.type, ...r.tools, ...r.mechanisms, ...r.themes].join(' '));
+  return words.every(w => text.includes(w));
+}
+
+function matches(r, group, theme) {
+  return inGroup(r, group) && (!theme || r.themes.includes(theme)) && matchesKeyword(r, state.keyword);
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function chip(label, count, active, onClick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'chip' + (active ? ' active' : '');
+  btn.setAttribute('aria-pressed', String(active));
+  btn.disabled = !active && count === 0;
+  btn.innerHTML = `${esc(label)}<span class="n">${count}</span>`;
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
+function renderFilters() {
+  $('filter-groups').replaceChildren(...GROUPS.map(g => chip(
+    g.name,
+    RESOURCES.filter(r => matches(r, g.name, null)).length,
+    state.group === g.name,
+    () => {
+      state.group = state.group === g.name ? null : g.name;
+      state.theme = null;
+      commit();
+    },
+  )));
+
+  const themeBox = $('filter-themes');
+  themeBox.hidden = state.group !== OTHER;
+  $('theme-select').hidden = state.group !== OTHER;
+  if (state.group === OTHER) {
+    const themes = VOCAB.themes.filter(t => RESOURCES.some(r => inGroup(r, OTHER) && r.themes.includes(t)));
+    themeBox.replaceChildren(...themes.map(t => chip(
+      t,
+      RESOURCES.filter(r => matches(r, OTHER, t)).length,
+      state.theme === t,
+      () => {
+        state.theme = state.theme === t ? null : t;
+        commit();
+      },
+    )));
+    // スマホでは、テーマをボタンで並べず、端末の選択の一覧にする。
+    $('theme-select').replaceChildren(new Option('テーマ: すべて', ''), ...themes.map(t => {
+      const n = RESOURCES.filter(r => matches(r, OTHER, t)).length;
+      const option = new Option(`${t}（${n}）`, t, false, state.theme === t);
+      option.disabled = n === 0 && state.theme !== t;
+      return option;
+    }));
+  }
+  $('clear-filters').hidden = !(state.group || state.theme || state.keyword);
+}
+
+function isStale(r) {
+  if (r.isMigrated || !r.date) return false;
+  return Date.now() - new Date(`${r.date}T00:00:00`).getTime() > FRESHNESS_THRESHOLD_MS;
+}
+
+function copyLine(r) {
+  const title = r.title.replace(/[\[\]]/g, '\\$&');
+  const note = [r.description, r.memo].filter(Boolean).join(' ');
+  return `[${title}](${r.url})${note ? `: ${note}` : ''}`;
+}
+
+async function copy(r, btn) {
+  let label = 'コピーしました';
+  try {
+    await navigator.clipboard.writeText(copyLine(r));
+  } catch (e) {
+    label = 'コピーできません';
+  }
+  btn.textContent = label;
+  clearTimeout(btn.timer);
+  btn.timer = setTimeout(() => { btn.textContent = 'コピー'; }, 2000);
+}
+
+function card(r) {
+  const tags = [
+    ...r.mechanisms.map(m => `<button type="button" class="tag mech" data-mech="${esc(m)}">${esc(m)}</button>`),
+    ...[...r.themes, ...r.tools].map(w => `<button type="button" class="tag" data-word="${esc(w)}">${esc(w)}</button>`),
+    `<span class="tag">${esc(r.type)}</span>`,
+    isStale(r) ? '<span class="freshness-badge">登録から90日超</span>' : '',
+  ].join('');
+  const el = document.createElement('article');
+  el.className = 'resource-card';
+  el.innerHTML = `
+    <div class="tags">${tags}</div>
+    <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="resource-title">${esc(r.title)}</a>
+    ${r.description ? `<p class="resource-desc">${esc(r.description)}</p>` : ''}
+    ${r.memo ? `<p class="resource-memo">一言メモ: ${esc(r.memo)}</p>` : ''}
+    <div class="card-foot">
+      <span class="resource-url">${esc(r.url)}</span>
+      <button type="button" class="copy-btn" aria-live="polite">コピー</button>
+    </div>`;
+  el.querySelector('.copy-btn').addEventListener('click', e => copy(r, e.currentTarget));
+  el.querySelectorAll('[data-mech]').forEach(b => b.addEventListener('click', () => {
+    state.group = GROUPS.find(g => g.match.includes(b.dataset.mech)).name;
+    state.theme = null;
+    commit();
+  }));
+  el.querySelectorAll('[data-word]').forEach(b => b.addEventListener('click', () => {
+    state.keyword = b.dataset.word;
+    $('search').value = state.keyword;
+    commit();
+  }));
+  return el;
+}
+
+function render() {
+  const filtered = SORTED.filter(r => matches(r, state.group, state.theme));
+  const visible = filtered.slice(0, state.visibleCount);
+  renderFilters();
+  if (visible.length) {
+    $('resources').replaceChildren(...visible.map(card));
+  } else {
+    $('resources').innerHTML = '<div class="empty"><p>条件に当たる資料がありません</p><button type="button" class="text-btn">すべてクリア</button></div>';
+    $('resources').querySelector('button').addEventListener('click', clearAll);
+  }
+  $('count').textContent = `${filtered.length}件`;
+  const remaining = filtered.length - visible.length;
+  $('load-more').hidden = remaining <= 0;
+  $('load-more').textContent = `もっと見る（残り${remaining}件）`;
+}
+
+// 条件を変えたら、URL に残して描き直す。検索の入力中は履歴を増やさない。
+function commit(replace) {
+  state.visibleCount = PAGE_SIZE;
+  const params = new URLSearchParams();
+  if (state.group) params.set('use', state.group);
+  if (state.theme) params.set('theme', state.theme);
+  if (state.keyword) params.set('q', state.keyword);
+  const query = params.toString();
+  try {
+    history[replace ? 'replaceState' : 'pushState'](null, '', query ? `${location.pathname}?${query}` : location.pathname);
+  } catch (e) {} // URL を書き換えられない埋め込み表示でも、絞り込みは動かす。
+  render();
+}
+
+function clearAll() {
+  state.group = null;
+  state.theme = null;
+  state.keyword = '';
+  $('search').value = '';
+  commit();
+}
+
+function loadStateFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const group = params.get('use');
+  state.group = GROUPS.some(g => g.name === group) ? group : null;
+  state.theme = state.group === OTHER ? params.get('theme') : null;
+  state.keyword = params.get('q') || '';
+  state.visibleCount = PAGE_SIZE;
+  $('search').value = state.keyword;
+}
 
 function currentTheme() {
   const t = document.documentElement.dataset.theme;
@@ -1770,266 +1474,33 @@ function currentTheme() {
 }
 
 function updateThemeIcon() {
-  document.getElementById('theme-icon').textContent =
-    currentTheme() === 'dark' ? 'light_mode' : 'dark_mode';
+  $('theme-icon').textContent = currentTheme() === 'dark' ? 'light_mode' : 'dark_mode';
 }
 
 function toggleTheme() {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  localStorage.setItem('theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
   updateThemeIcon();
 }
 
-// 絞り込み軸の定義。state のキー・URL クエリキー・チップ生成先を1箇所にまとめる。
-const AXES = [
-  { key: 'category', containerId: 'filter-categories', badgeId: 'badge-category', vocabKey: 'categories', matchField: 'category', multi: false, big: true },
-  { key: 'status', containerId: 'filter-statuses', badgeId: 'badge-status', vocabKey: 'statuses', matchField: 'status', multi: false },
-  { key: 'type', containerId: 'filter-types', badgeId: 'badge-type', vocabKey: 'types', matchField: 'type', multi: false },
-  { key: 'tool', containerId: 'filter-tools', badgeId: 'badge-tool', vocabKey: 'tools', matchField: 'tools', multi: true },
-  { key: 'mechanism', containerId: 'filter-mechanisms', badgeId: 'badge-mechanism', vocabKey: 'mechanisms', matchField: 'mechanisms', multi: true },
-  { key: 'theme', containerId: 'filter-themes', badgeId: 'badge-theme', vocabKey: 'themes', matchField: 'themes', multi: true },
-];
-
-const PAGE_SIZE = 30;
-const FRESHNESS_THRESHOLD_MS = 90 * 24 * 60 * 60 * 1000; // 90日
-
-const state = { category: null, status: null, type: null, tool: null, mechanism: null, theme: null, keyword: '', visibleCount: PAGE_SIZE };
-
-let searchDebounceTimer = null;
-
-// 全角・半角の表記ゆれを吸収してから比較する。
-function normalize(s) {
-  return (s || '').normalize('NFKC').toLowerCase();
-}
-
-function resourceMatchesAxis(r, axis, value) {
-  if (value == null) return true;
-  return axis.multi ? r[axis.matchField].includes(value) : r[axis.matchField] === value;
-}
-
-function resourceMatchesKeyword(r, keyword) {
-  if (!keyword) return true;
-  const kw = normalize(keyword);
-  return normalize(r.title).includes(kw) || normalize(r.description || '').includes(kw);
-}
-
-/**
- * 0件disabledチップの母数計算。
- * 「自軸の選択を除外し、他軸（軸間AND・現行フィルタと同じ規則）+ 検索語を適用した
- * 交差ヒット件数」を返す。overrideAxis の選択だけを overrideValue に仮置きし、
- * 他の軸は現在の state をそのまま使う。
- */
-function intersectingCount(overrideAxis, overrideValue) {
-  return RESOURCES.filter(r => {
-    for (const axis of AXES) {
-      const value = axis === overrideAxis ? overrideValue : state[axis.key];
-      if (!resourceMatchesAxis(r, axis, value)) return false;
-    }
-    return resourceMatchesKeyword(r, state.keyword);
-  }).length;
-}
-
-function init() {
+document.addEventListener('DOMContentLoaded', () => {
   loadStateFromUrl();
-  renderFilters();
-  document.getElementById('search').value = state.keyword;
-  applyFilters();
-  document.getElementById('search').addEventListener('input', e => {
-    const value = e.target.value;
-    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+  render();
+  updateThemeIcon();
+  $('search').addEventListener('input', e => {
+    clearTimeout(searchDebounceTimer);
     searchDebounceTimer = setTimeout(() => {
-      state.keyword = value;
-      state.visibleCount = PAGE_SIZE;
-      applyFilters();
-      syncUrl(true);
+      state.keyword = e.target.value;
+      commit(true);
     }, 150);
   });
-  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
-  document.getElementById('filter-toggle').addEventListener('click', toggleFilterPanel);
-  window.addEventListener('popstate', () => {
-    loadStateFromUrl();
-    document.getElementById('search').value = state.keyword;
-    applyFilters();
-  });
-  updateThemeIcon();
-}
-
-function toggleFilterPanel() {
-  const body = document.getElementById('filter-body');
-  const btn = document.getElementById('filter-toggle');
-  const open = body.classList.toggle('open');
-  btn.setAttribute('aria-expanded', String(open));
-  btn.querySelector('.filter-toggle-chevron').style.transform = open ? 'rotate(180deg)' : '';
-}
-
-function activeFilterCount() {
-  return AXES.reduce((n, axis) => n + (state[axis.key] ? 1 : 0), 0);
-}
-
-function updateFilterBadge() {
-  const badge = document.getElementById('filter-badge');
-  const n = activeFilterCount();
-  badge.textContent = n;
-  badge.hidden = n === 0;
-  AXES.forEach(axis => {
-    document.getElementById(axis.badgeId).textContent = state[axis.key] ? 1 : 0;
-  });
-}
-
-function renderFilters() {
-  AXES.forEach(axis => {
-    const container = document.getElementById(axis.containerId);
-    VOCAB[axis.vocabKey].forEach(value => {
-      const btn = createChip(value, axis.big);
-      btn.addEventListener('click', () => {
-        if (btn.disabled) return;
-        state[axis.key] = state[axis.key] === value ? null : value;
-        state.visibleCount = PAGE_SIZE;
-        applyFilters();
-        syncUrl(false);
-      });
-      container.appendChild(btn);
-    });
-  });
-}
-
-function createChip(text, big) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'chip' + (big ? ' chip-big' : '');
-  btn.textContent = text;
-  btn.dataset.value = text;
-  btn.setAttribute('aria-pressed', 'false');
-  return btn;
-}
-
-function updateChips() {
-  AXES.forEach(axis => {
-    document.querySelectorAll(`#${axis.containerId} .chip`).forEach(el => {
-      const value = el.dataset.value;
-      const active = value === state[axis.key];
-      el.classList.toggle('active', active);
-      el.setAttribute('aria-pressed', String(active));
-      const disabled = !active && intersectingCount(axis, value) === 0;
-      el.classList.toggle('disabled', disabled);
-      el.disabled = disabled;
-      el.setAttribute('aria-disabled', String(disabled));
-    });
-  });
-  const clearBtn = document.getElementById('clear-filters');
-  clearBtn.style.display = (state.category || state.status || state.type || state.tool || state.mechanism || state.theme || state.keyword) ? '' : 'none';
-}
-
-function applyFilters() {
-  const filtered = RESOURCES.filter(r =>
-    AXES.every(axis => resourceMatchesAxis(r, axis, state[axis.key])) &&
-    resourceMatchesKeyword(r, state.keyword)
-  );
-  const visible = filtered.slice(0, state.visibleCount);
-  renderResources(visible);
-  document.getElementById('count').textContent = `${filtered.length}件中${visible.length}件を表示`;
-  updateLoadMore(filtered.length);
-  updateChips();
-  updateFilterBadge();
-}
-
-function updateLoadMore(totalFiltered) {
-  const btn = document.getElementById('load-more');
-  const remaining = totalFiltered - state.visibleCount;
-  if (remaining <= 0) {
-    btn.hidden = true;
-    return;
-  }
-  btn.hidden = false;
-  btn.textContent = `もっと見る（残り${remaining}件）`;
-}
-
-function loadMore() {
-  state.visibleCount += PAGE_SIZE;
-  applyFilters();
-}
-
-// 登録日から90日超の判定。登録日 00:00（ローカル時刻）からの経過時間で判定する。
-// 蓄積簿移行時に一括設定した日付（isMigrated）は実登録日が不明なため対象外。
-function isStale(r) {
-  if (r.isMigrated || !r.date) return false;
-  const registered = new Date(`${r.date}T00:00:00`);
-  return (Date.now() - registered.getTime()) > FRESHNESS_THRESHOLD_MS;
-}
-
-function renderResources(list) {
-  const container = document.getElementById('resources');
-  if (!list.length) {
-    container.innerHTML = '<p style="color:var(--text-tertiary);padding:2rem 0;text-align:center">検索語を変えるか、絞り込みをクリアしてください</p>';
-    return;
-  }
-  container.innerHTML = list.map(r => `
-    <article class="resource-card">
-      <div class="tags">
-        <span class="tag-outlined">${esc(r.category)}</span>
-        <span class="tag-filled">${esc(r.type)}</span>
-        ${r.status ? `<button type="button" class="tag-status tag-clickable${r.status === '取り込み済み' ? ' adopted' : ''}" data-axis="status" data-value="${esc(r.status)}">${esc(r.status)}</button>` : ''}
-        ${(r.tools || []).map(t => `<button type="button" class="tag-subtle tag-clickable" data-axis="tool" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
-        ${(r.mechanisms || []).map(m => `<button type="button" class="tag-subtle tag-clickable" data-axis="mechanism" data-value="${esc(m)}">${esc(m)}</button>`).join('')}
-        ${(r.themes || []).map(t => `<button type="button" class="tag-subtle tag-clickable" data-axis="theme" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
-        ${isStale(r) ? `<span class="freshness-badge"><span class="material-symbols-outlined" style="font-size:0.75rem">schedule</span>登録から90日超</span>` : ''}
-      </div>
-      <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="resource-title">
-        ${esc(r.title)} <span class="material-symbols-outlined" style="font-size:0.875rem;vertical-align:middle">open_in_new</span>
-      </a>
-      ${r.description ? `<p class="resource-desc">${esc(r.description)}</p>` : ''}
-      ${r.memo ? `<p class="resource-memo"><span class="material-symbols-outlined" style="font-size:0.875rem;vertical-align:middle">lightbulb</span> 一言メモ：${esc(r.memo)}</p>` : ''}
-      <span class="resource-url">${esc(r.url)}</span>
-    </article>
-  `).join('');
-  container.querySelectorAll('.tag-clickable').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const axis = AXES.find(a => a.key === btn.dataset.axis);
-      const value = btn.dataset.value;
-      state[axis.key] = state[axis.key] === value ? null : value;
-      state.visibleCount = PAGE_SIZE;
-      applyFilters();
-      syncUrl(false);
-    });
-  });
-}
-
-function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-
-function clearAll() {
-  state.category = null; state.status = null; state.type = null; state.tool = null; state.mechanism = null; state.theme = null;
-  state.visibleCount = PAGE_SIZE;
-  applyFilters();
-  syncUrl(false);
-}
-
-// 検索語（replaceState）と各軸の選択（pushState）を URL クエリへ同期する。
-function syncUrl(replace) {
-  const params = new URLSearchParams();
-  if (state.keyword) params.set('q', state.keyword);
-  AXES.forEach(axis => {
-    if (state[axis.key]) params.set(axis.key, state[axis.key]);
-  });
-  const query = params.toString();
-  const url = query ? `${location.pathname}?${query}` : location.pathname;
-  if (replace) {
-    history.replaceState(null, '', url);
-  } else {
-    history.pushState(null, '', url);
-  }
-}
-
-function loadStateFromUrl() {
-  const params = new URLSearchParams(location.search);
-  state.keyword = params.get('q') || '';
-  AXES.forEach(axis => {
-    state[axis.key] = params.get(axis.key) || null;
-  });
-  state.visibleCount = PAGE_SIZE;
-}
-
-document.addEventListener('DOMContentLoaded', init);
+  $('clear-filters').addEventListener('click', clearAll);
+  $('theme-select').addEventListener('change', e => { state.theme = e.target.value || null; commit(); });
+  $('load-more').addEventListener('click', () => { state.visibleCount += PAGE_SIZE; render(); });
+  $('theme-toggle').addEventListener('click', toggleTheme);
+  window.addEventListener('popstate', () => { loadStateFromUrl(); render(); });
+});
 </script>
 </body>
 </html>
