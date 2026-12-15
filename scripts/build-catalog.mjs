@@ -52,6 +52,7 @@ function parseCatalog(markdown) {
   const tools = [];
   const mechanisms = [];
   const themes = [];
+  const statuses = [];
   const resources = [];
 
   let section = null;
@@ -82,6 +83,11 @@ function parseCatalog(markdown) {
     }
     if (trimmed.startsWith("### テーマ")) {
       section = "themes";
+      headerSeen = false;
+      continue;
+    }
+    if (trimmed.startsWith("### 取り込み状況")) {
+      section = "statuses";
       headerSeen = false;
       continue;
     }
@@ -127,6 +133,9 @@ function parseCatalog(markdown) {
     } else if (section === "themes") {
       const [name] = cells;
       if (name) themes.push(name);
+    } else if (section === "statuses") {
+      const [name] = cells;
+      if (name) statuses.push(name);
     } else if (section === "resources") {
       const [
         title,
@@ -139,6 +148,7 @@ function parseCatalog(markdown) {
         mechanism,
         theme,
         date,
+        status,
       ] = cells;
       if (title) {
         resources.push({
@@ -152,20 +162,21 @@ function parseCatalog(markdown) {
           mechanisms: parseMultiValue(mechanism),
           themes: parseMultiValue(theme),
           date: date ?? "",
+          status: status ?? "",
           isMigrated: (date ?? "") === MIGRATION_DATE,
         });
       }
     }
   }
 
-  return { categories, types, tools, mechanisms, themes, resources };
+  return { categories, types, tools, mechanisms, themes, statuses, resources };
 }
 
 /**
  * 蓄積簿から取り込んだデータを検証する。違反があれば全件をエラーメッセージとして
  * 収集し、1件でもあれば例外を投げてビルドを失敗させる（exit 1）。
  */
-function validateResources({ categories, types, tools, mechanisms, themes, resources }) {
+function validateResources({ categories, types, tools, mechanisms, themes, statuses, resources }) {
   const errors = [];
   const vocabSets = {
     category: new Set(categories),
@@ -173,6 +184,7 @@ function validateResources({ categories, types, tools, mechanisms, themes, resou
     tool: new Set(tools),
     mechanism: new Set(mechanisms),
     theme: new Set(themes),
+    status: new Set(statuses),
   };
   const seenUrls = new Map();
 
@@ -216,6 +228,10 @@ function validateResources({ categories, types, tools, mechanisms, themes, resou
       }
     }
 
+    if (r.status && !vocabSets.status.has(r.status)) {
+      errors.push(`${rowLabel}: 取り込み状況「${r.status}」は語彙定義外です`);
+    }
+
     if (!r.date) {
       errors.push(`${rowLabel}: 登録日が空です`);
     } else if (!DATE_PATTERN.test(r.date)) {
@@ -230,12 +246,12 @@ function validateResources({ categories, types, tools, mechanisms, themes, resou
 
 function main() {
   const markdown = readFileSync(catalogPath, "utf-8");
-  const { categories, types, tools, mechanisms, themes, resources } =
+  const { categories, types, tools, mechanisms, themes, statuses, resources } =
     parseCatalog(markdown);
 
-  validateResources({ categories, types, tools, mechanisms, themes, resources });
+  validateResources({ categories, types, tools, mechanisms, themes, statuses, resources });
 
-  const vocab = { categories, types, tools, mechanisms, themes };
+  const vocab = { categories, types, tools, mechanisms, themes, statuses };
 
   const dataBlock = `const VOCAB = ${JSON.stringify(vocab, null, 2)};\n\nconst RESOURCES = ${JSON.stringify(resources, null, 2)};`;
 
