@@ -12,7 +12,7 @@
 | フロントエンド | 素の HTML + CSS + JavaScript（フレームワークなし） |
 | テーマ | ダーク/ライト両対応（CSS カスタムプロパティ） |
 
-外部サービス・認証・DB なし。ローカル完結。
+外部サービス・認証・DB なし。公開は、`main` への push で GitHub Pages に反映される。
 
 ## コマンド
 
@@ -29,4 +29,4 @@
 
 ## データ追加方法
 
-`Skill("registering-link-keeper-articles")` でリソース蓄積簿に追記し、`npm run build` でデータを埋め込む。
+`Skill("registering-link-keeper-articles")` でリソース蓄積簿に追記し、`npm run build` でデータを埋め込み、`main` への反映(GitHub Pages の公開)まで進める。手元の Mac でも、クラウドのセッションでも使える。
