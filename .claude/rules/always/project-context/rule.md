@@ -16,7 +16,6 @@
 
 ## 設定索引
 
-- 実装フロー設定: `.claude/rules/always/project-context/flow-values.yml`
 - ルート直下許可リスト: 本ファイル末尾「## ルート直下許可ディレクトリ」節
 
 ## ルート直下許可ディレクトリ
