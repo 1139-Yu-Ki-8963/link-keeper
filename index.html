@@ -97,9 +97,9 @@
   }
   .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin-bottom: 0.5rem; font-size: 0.6875rem; }
   .tag { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 0.25rem; border: 1px solid var(--chip-border); color: var(--text-tertiary); background: none; font: inherit; }
-  .tag.kind { border-color: var(--text); color: var(--text); font-weight: 600; }
-  button.tag { cursor: pointer; }
-  button.tag:hover { border-color: var(--accent); color: var(--accent); }
+  .tag.kind { background: var(--text); border-color: var(--text); color: var(--bg-card); font-weight: 600; }
+  .tag.ai { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .words { color: var(--text-tertiary); }
   .freshness-badge { background: var(--memo-bg); color: var(--memo-text); border-radius: 0.25rem; padding: 0.125rem 0.5rem; font-weight: 600; }
   .resource-title { color: var(--accent); text-underline-offset: 4px; font-weight: 600; overflow-wrap: anywhere; }
   .resource-desc { margin: 0.375rem 0 0; color: var(--text-secondary); font-size: 0.875rem; }
@@ -123,7 +123,7 @@
     .header-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
   }
   @media (pointer: coarse), (max-width: 768px) {
-    .seg button, .selects select, .copy-btn, .text-btn, button.tag { min-height: 44px; }
+    .seg button, .selects select, .copy-btn, .text-btn { min-height: 44px; }
   }
 </style>
 </head>
@@ -141,7 +141,7 @@
       </div>
       <div class="header-search">
         <span class="material-symbols-outlined header-search-icon">search</span>
-        <input type="search" id="search" placeholder="言葉で検索" aria-label="言葉で検索">
+        <input type="search" id="search" placeholder="例: playwright CI" aria-label="キーワード検索">
       </div>
       <button id="theme-toggle" type="button" aria-label="テーマ切り替え" title="ダーク/ライト切り替え">
         <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
@@ -1423,12 +1423,13 @@ async function copy(r, btn) {
 }
 
 function card(r) {
-  const tag = (axis, value, cls = '') => `<button type="button" class="tag ${cls}" data-axis="${axis}" data-value="${esc(value)}">${esc(value)}</button>`;
+  // 目立たせる順は、種類、AIコンテキスト、ほかの言葉。ほかの言葉は 3 つまで出し、残りは件数にする。
+  const words = [...r.mechanisms, ...r.themes, ...r.tools];
+  const rest = words.length - 3;
   const tags = [
-    tag('type', r.type, 'kind'),
-    ...(r.ai ? [AI_CONTEXT, ...r.themes] : r.themes).map(v => tag('theme', v)),
-    ...r.mechanisms.map(v => tag('use', v)),
-    ...r.tools.map(v => tag('keyword', v)),
+    `<span class="tag kind">${esc(r.type)}</span>`,
+    r.ai ? `<span class="tag ai">${AI_CONTEXT}</span>` : '',
+    words.length ? `<span class="words">${esc(words.slice(0, 3).join('・'))}${rest > 0 ? ` ほか ${rest}` : ''}</span>` : '',
     isStale(r) ? '<span class="freshness-badge">登録から90日超</span>' : '',
   ].join('');
   const el = document.createElement('article');
@@ -1443,11 +1444,6 @@ function card(r) {
       <button type="button" class="copy-btn" aria-live="polite">コピー</button>
     </div>`;
   el.querySelector('.copy-btn').addEventListener('click', e => copy(r, e.currentTarget));
-  el.querySelectorAll('[data-axis]').forEach(b => b.addEventListener('click', () => {
-    state[b.dataset.axis] = b.dataset.value;
-    $('search').value = state.keyword;
-    commit();
-  }));
   return el;
 }
 
