@@ -69,18 +69,23 @@
   }
 
   .filters { padding-top: 1rem; }
-  .chip-group { display: flex; flex-wrap: wrap; gap: 0.375rem; }
-  #filter-themes { margin-top: 0.625rem; padding-left: 0.75rem; border-left: 3px solid var(--border); }
-  .chip {
-    padding: 0.375rem 0.875rem; border-radius: 9999px; border: 1px solid var(--chip-border);
-    background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 0.8125rem; cursor: pointer;
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .seg { display: flex; overflow-x: auto; flex: 1 1 20rem; gap: 2px; padding: 2px; border: 1px solid var(--chip-border); border-radius: 0.5rem; }
+  .seg button {
+    flex: 1 0 auto; padding: 0.375rem 0.5rem; border: 0; border-radius: 0.375rem; background: none;
+    color: var(--text-secondary); font: inherit; font-size: 0.8125rem; white-space: nowrap; cursor: pointer;
   }
-  .chip:hover:not(:disabled) { border-color: var(--text-secondary); }
-  .chip.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
-  .chip:disabled { opacity: 0.4; cursor: default; }
-  .chip .n { margin-left: 0.375rem; font-size: 0.6875rem; opacity: 0.7; }
+  .seg button.active { background: var(--chip-active-bg); color: var(--chip-active-text); }
+  .seg button:disabled { opacity: 0.4; cursor: default; }
+  .seg .n { margin-left: 0.25rem; font-size: 0.6875rem; opacity: 0.7; }
+  .selects { display: grid; flex: 1 1 20rem; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .selects select {
+    width: 100%; min-width: 0; padding: 0.375rem 0.5rem; border: 1px solid var(--chip-border); border-radius: 0.5rem;
+    background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.875rem;
+  }
+  .selects select.active { border: 2px solid var(--text); font-weight: 600; }
   .text-btn {
-    margin-top: 0.625rem; padding: 0.375rem 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem;
+    padding: 0.375rem 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem;
     background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 0.8125rem; cursor: pointer;
   }
 
@@ -92,7 +97,7 @@
   }
   .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin-bottom: 0.5rem; font-size: 0.6875rem; }
   .tag { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 0.25rem; border: 1px solid var(--chip-border); color: var(--text-tertiary); background: none; font: inherit; }
-  .tag.mech { border-color: var(--text); color: var(--text); font-weight: 600; }
+  .tag.kind { border-color: var(--text); color: var(--text); font-weight: 600; }
   button.tag { cursor: pointer; }
   button.tag:hover { border-color: var(--accent); color: var(--accent); }
   .freshness-badge { background: var(--memo-bg); color: var(--memo-text); border-radius: 0.25rem; padding: 0.125rem 0.5rem; font-weight: 600; }
@@ -112,22 +117,13 @@
     background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 0.8125rem; cursor: pointer;
   }
 
-  #theme-select {
-    display: none; width: 100%; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; border: 1px solid var(--chip-border);
-    border-radius: 0.5rem; background: var(--bg-card); color: var(--text); font: inherit; font-size: 1rem;
-  }
-
   @media (max-width: 768px) {
-    #filter-groups { display: grid; grid-template-columns: 1fr 1fr; }
-    #filter-groups .chip { display: flex; align-items: center; justify-content: space-between; min-width: 0; padding: 0.375rem 0.5rem; border-radius: 0.5rem; text-align: left; font-size: 0.75rem; white-space: nowrap; }
-    #filter-themes { display: none; }
-    #theme-select { display: block; }
     .header-inner { flex-wrap: wrap; gap: 0.5rem; }
     #theme-toggle { order: 2; margin-left: auto; }
     .header-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
   }
   @media (pointer: coarse), (max-width: 768px) {
-    .chip, .copy-btn, .text-btn, button.tag { min-height: 44px; }
+    .seg button, .selects select, .copy-btn, .text-btn, button.tag { min-height: 44px; }
   }
 </style>
 </head>
@@ -153,10 +149,12 @@
     </div>
   </header>
 
-  <nav class="container filters" aria-label="Claude Code の何に使うか">
-    <div class="chip-group" id="filter-groups"></div>
-    <div class="chip-group" id="filter-themes" hidden></div>
-    <select id="theme-select" aria-label="テーマで絞る" hidden></select>
+  <nav class="container filters" aria-label="絞り込み">
+    <div class="seg" id="filter-type" role="group" aria-label="種類"></div>
+    <div class="selects">
+      <select id="theme-select" aria-label="テーマで絞る"></select>
+      <select id="use-select" aria-label="仕組みで絞る"></select>
+    </div>
     <button type="button" class="text-btn" id="clear-filters" hidden>すべてクリア</button>
   </nav>
 
@@ -1268,24 +1266,20 @@ const RESOURCES = [
 ];
 /*CATALOG-DATA-END*/
 
-// 「Claude Code の何に使うか」のボタン。蓄積簿の「仕組み」の列から決める。
-const OTHER = 'そのほかの開発の知識';
-const GROUPS = [
-  { name: 'Skills', match: ['Skills'] },
-  { name: 'Hooks', match: ['Hooks'] },
-  { name: 'Rules・CLAUDE.md', match: ['Rules', 'CLAUDE.md'] },
-  { name: 'Agents・Workflow', match: ['Agents', 'Workflow'] },
-  { name: 'MCP', match: ['MCP'] },
-  { name: OTHER, match: [] },
-];
-
 const PAGE_SIZE = 30;
 const FRESHNESS_THRESHOLD_MS = 90 * 24 * 60 * 60 * 1000;
 
 // 登録日の新しい順。同じ日は蓄積簿の下の行を先にする。
 const SORTED = RESOURCES.slice().reverse().sort((a, b) => b.date.localeCompare(a.date));
 
-const state = { group: null, theme: null, keyword: '', visibleCount: PAGE_SIZE };
+// 絞り込みの軸。どれも、ほかの軸を先に押さずに選べる。
+const AXES = [
+  { key: 'type', values: VOCAB.types, of: r => [r.type] },
+  { key: 'theme', values: VOCAB.themes, of: r => r.themes, select: 'theme-select', label: 'テーマ' },
+  { key: 'use', values: VOCAB.mechanisms, of: r => r.mechanisms, select: 'use-select', label: '仕組み' },
+].map(a => ({ ...a, values: a.values.filter(v => RESOURCES.some(r => a.of(r).includes(v))) }));
+
+const state = { type: null, theme: null, use: null, keyword: '', visibleCount: PAGE_SIZE };
 let searchDebounceTimer = null;
 
 const $ = id => document.getElementById(id);
@@ -1295,12 +1289,6 @@ function normalize(s) {
   return (s || '').normalize('NFKC').toLowerCase();
 }
 
-function inGroup(r, name) {
-  if (!name) return true;
-  if (name === OTHER) return r.mechanisms.length === 0;
-  return GROUPS.find(g => g.name === name).match.some(m => r.mechanisms.includes(m));
-}
-
 function matchesKeyword(r, keyword) {
   const words = normalize(keyword).split(/\s+/).filter(Boolean);
   if (!words.length) return true;
@@ -1308,60 +1296,45 @@ function matchesKeyword(r, keyword) {
   return words.every(w => text.includes(w));
 }
 
-function matches(r, group, theme) {
-  return inGroup(r, group) && (!theme || r.themes.includes(theme)) && matchesKeyword(r, state.keyword);
+// override に渡した軸だけ、値を差し替えて判定する（件数の表示に使う）。
+function matches(r, override = {}) {
+  const s = { ...state, ...override };
+  return AXES.every(a => !s[a.key] || a.of(r).includes(s[a.key])) && matchesKeyword(r, s.keyword);
+}
+
+function countWith(override) {
+  return RESOURCES.filter(r => matches(r, override)).length;
 }
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function chip(label, count, active, onClick) {
+function typeButton(value) {
+  const active = state.type === value;
+  const count = countWith({ type: value });
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'chip' + (active ? ' active' : '');
+  btn.className = active ? 'active' : '';
   btn.setAttribute('aria-pressed', String(active));
   btn.disabled = !active && count === 0;
-  btn.innerHTML = `${esc(label)}<span class="n">${count}</span>`;
-  btn.addEventListener('click', onClick);
+  btn.innerHTML = `${esc(value || 'すべて')}<span class="n">${count}</span>`;
+  btn.addEventListener('click', () => { state.type = value; commit(); });
   return btn;
 }
 
 function renderFilters() {
-  $('filter-groups').replaceChildren(...GROUPS.map(g => chip(
-    g.name,
-    RESOURCES.filter(r => matches(r, g.name, null)).length,
-    state.group === g.name,
-    () => {
-      state.group = state.group === g.name ? null : g.name;
-      state.theme = null;
-      commit();
-    },
-  )));
-
-  const themeBox = $('filter-themes');
-  themeBox.hidden = state.group !== OTHER;
-  $('theme-select').hidden = state.group !== OTHER;
-  if (state.group === OTHER) {
-    const themes = VOCAB.themes.filter(t => RESOURCES.some(r => inGroup(r, OTHER) && r.themes.includes(t)));
-    themeBox.replaceChildren(...themes.map(t => chip(
-      t,
-      RESOURCES.filter(r => matches(r, OTHER, t)).length,
-      state.theme === t,
-      () => {
-        state.theme = state.theme === t ? null : t;
-        commit();
-      },
-    )));
-    // スマホでは、テーマをボタンで並べず、端末の選択の一覧にする。
-    $('theme-select').replaceChildren(new Option('テーマ: すべて', ''), ...themes.map(t => {
-      const n = RESOURCES.filter(r => matches(r, OTHER, t)).length;
-      const option = new Option(`${t}（${n}）`, t, false, state.theme === t);
-      option.disabled = n === 0 && state.theme !== t;
+  $('filter-type').replaceChildren(typeButton(null), ...AXES[0].values.map(typeButton));
+  AXES.filter(a => a.select).forEach(a => {
+    $(a.select).replaceChildren(new Option(`${a.label}: すべて`, ''), ...a.values.map(v => {
+      const n = countWith({ [a.key]: v });
+      const option = new Option(`${v}（${n}）`, v, false, state[a.key] === v);
+      option.disabled = n === 0 && state[a.key] !== v;
       return option;
     }));
-  }
-  $('clear-filters').hidden = !(state.group || state.theme || state.keyword);
+    $(a.select).classList.toggle('active', Boolean(state[a.key]));
+  });
+  $('clear-filters').hidden = !(state.type || state.theme || state.use || state.keyword);
 }
 
 function isStale(r) {
@@ -1388,10 +1361,12 @@ async function copy(r, btn) {
 }
 
 function card(r) {
+  const tag = (axis, value, cls = '') => `<button type="button" class="tag ${cls}" data-axis="${axis}" data-value="${esc(value)}">${esc(value)}</button>`;
   const tags = [
-    ...r.mechanisms.map(m => `<button type="button" class="tag mech" data-mech="${esc(m)}">${esc(m)}</button>`),
-    ...[...r.themes, ...r.tools].map(w => `<button type="button" class="tag" data-word="${esc(w)}">${esc(w)}</button>`),
-    `<span class="tag">${esc(r.type)}</span>`,
+    tag('type', r.type, 'kind'),
+    ...r.themes.map(v => tag('theme', v)),
+    ...r.mechanisms.map(v => tag('use', v)),
+    ...r.tools.map(v => tag('keyword', v)),
     isStale(r) ? '<span class="freshness-badge">登録から90日超</span>' : '',
   ].join('');
   const el = document.createElement('article');
@@ -1406,13 +1381,8 @@ function card(r) {
       <button type="button" class="copy-btn" aria-live="polite">コピー</button>
     </div>`;
   el.querySelector('.copy-btn').addEventListener('click', e => copy(r, e.currentTarget));
-  el.querySelectorAll('[data-mech]').forEach(b => b.addEventListener('click', () => {
-    state.group = GROUPS.find(g => g.match.includes(b.dataset.mech)).name;
-    state.theme = null;
-    commit();
-  }));
-  el.querySelectorAll('[data-word]').forEach(b => b.addEventListener('click', () => {
-    state.keyword = b.dataset.word;
+  el.querySelectorAll('[data-axis]').forEach(b => b.addEventListener('click', () => {
+    state[b.dataset.axis] = b.dataset.value;
     $('search').value = state.keyword;
     commit();
   }));
@@ -1420,7 +1390,7 @@ function card(r) {
 }
 
 function render() {
-  const filtered = SORTED.filter(r => matches(r, state.group, state.theme));
+  const filtered = SORTED.filter(r => matches(r));
   const visible = filtered.slice(0, state.visibleCount);
   renderFilters();
   if (visible.length) {
@@ -1439,8 +1409,7 @@ function render() {
 function commit(replace) {
   state.visibleCount = PAGE_SIZE;
   const params = new URLSearchParams();
-  if (state.group) params.set('use', state.group);
-  if (state.theme) params.set('theme', state.theme);
+  AXES.forEach(a => { if (state[a.key]) params.set(a.key, state[a.key]); });
   if (state.keyword) params.set('q', state.keyword);
   const query = params.toString();
   try {
@@ -1450,8 +1419,9 @@ function commit(replace) {
 }
 
 function clearAll() {
-  state.group = null;
+  state.type = null;
   state.theme = null;
+  state.use = null;
   state.keyword = '';
   $('search').value = '';
   commit();
@@ -1459,9 +1429,7 @@ function clearAll() {
 
 function loadStateFromUrl() {
   const params = new URLSearchParams(location.search);
-  const group = params.get('use');
-  state.group = GROUPS.some(g => g.name === group) ? group : null;
-  state.theme = state.group === OTHER ? params.get('theme') : null;
+  AXES.forEach(a => { state[a.key] = a.values.includes(params.get(a.key)) ? params.get(a.key) : null; });
   state.keyword = params.get('q') || '';
   state.visibleCount = PAGE_SIZE;
   $('search').value = state.keyword;
@@ -1495,8 +1463,10 @@ document.addEventListener('DOMContentLoaded', () => {
       commit(true);
     }, 150);
   });
+  AXES.filter(a => a.select).forEach(a => {
+    $(a.select).addEventListener('change', e => { state[a.key] = e.target.value || null; commit(); });
+  });
   $('clear-filters').addEventListener('click', clearAll);
-  $('theme-select').addEventListener('change', e => { state.theme = e.target.value || null; commit(); });
   $('load-more').addEventListener('click', () => { state.visibleCount += PAGE_SIZE; render(); });
   $('theme-toggle').addEventListener('click', toggleTheme);
   window.addEventListener('popstate', () => { loadStateFromUrl(); render(); });
