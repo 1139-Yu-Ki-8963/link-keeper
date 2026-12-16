@@ -149,6 +149,7 @@ function parseCatalog(markdown) {
         theme,
         date,
         status,
+        aiContext,
       ] = cells;
       if (title) {
         resources.push({
@@ -163,6 +164,7 @@ function parseCatalog(markdown) {
           themes: parseMultiValue(theme),
           date: date ?? "",
           status: status ?? "",
+          aiContext: aiContext ?? "",
           isMigrated: (date ?? "") === MIGRATION_DATE,
         });
       }
@@ -228,6 +230,10 @@ function validateResources({ categories, types, tools, mechanisms, themes, statu
       }
     }
 
+    if (r.aiContext && r.aiContext !== "○") {
+      errors.push(`${rowLabel}: AIコンテキストの値「${r.aiContext}」は、○ か空欄にしてください`);
+    }
+
     if (r.status && !vocabSets.status.has(r.status)) {
       errors.push(`${rowLabel}: 取り込み状況「${r.status}」は語彙定義外です`);
     }
@@ -253,7 +259,7 @@ function main() {
 
   const vocab = { categories, types, tools, mechanisms, themes };
   // 取り込み状況は持ち主の記録なので、公開の画面のデータには埋め込まない。
-  const published = resources.map(({ status, ...rest }) => rest);
+  const published = resources.map(({ status, aiContext, ...rest }) => ({ ...rest, ai: aiContext === "○" }));
 
   const dataBlock = `const VOCAB = ${JSON.stringify(vocab, null, 2)};\n\nconst RESOURCES = ${JSON.stringify(published, null, 2)};`;
 
