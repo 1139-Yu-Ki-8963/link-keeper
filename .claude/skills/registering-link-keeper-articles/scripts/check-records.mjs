@@ -40,6 +40,7 @@ else {
   });
   for (const url of unreadable) {
     const key = normalizeUrl(url);
+    if (!fresh.includes(key)) errors.push(`読めなかった URL の「${url}」が、新規の URL の一覧にない。渡された URL を書く。`);
     if (covered.has(key)) errors.push(`${url} が、記事と読めなかった URL の両方にある。`);
     covered.add(key);
   }

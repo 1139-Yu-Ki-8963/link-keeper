@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 目的: 蓄積簿と index.html だけをコミットし、origin の main に反映する。競合したら main を取り込んで追記し直す。
+// 目的: リソース蓄積簿と index.html だけをコミットし、origin の main に反映する。競合したら main を取り込んで追記し直す。
 // 引数: "<リポジトリのフォルダ>" "<一時フォルダのパス>"
 // 読むもの: <一時フォルダのパス>/added.json、docs/リソース蓄積簿.md、git の状態
 // 書くもの: 競合したときの docs/リソース蓄積簿.md と index.html、git のコミット、origin のブランチと main、プルリクエスト、<一時フォルダのパス>/published.json
@@ -20,6 +20,7 @@ const finish = (result) => {
   console.log(JSON.stringify(result));
   process.exit(0);
 };
+// git と gh の失敗の出力は長いので、原因が書かれる末尾の 3 行だけを残す
 const rejected = (reason, extra = {}) => finish({ '反映': '未公開', '理由': reason.trim().split('\n').slice(-3).join(' / '), ...extra });
 
 if (added.length === 0) finish({ '反映': '未公開', '理由': '追記する行がない(同じ URL が先に登録された)' });
@@ -55,7 +56,8 @@ if (!slug) rejected(`origin の URL から owner と repo を読めない(${remo
 // クラウドの gh は GraphQL を使うサブコマンドが拒否されるので、REST の gh api を使う
 const create = run('gh', 'api', `repos/${slug}/pulls`, '-f', `head=${branch}`, '-f', 'base=main', '-f', `title=${message}`, '-f', `body=${added.map((a) => a.URL).join('\n')}`);
 if (create.status !== 0) rejected(create.stderr || 'gh を実行できない。', { 'ブランチ': branch });
-const pull = JSON.parse(create.stdout);
+let pull;
+try { pull = JSON.parse(create.stdout); } catch { rejected('プルリクエストの作成の返り値を読めない。', { 'ブランチ': branch }); }
 const merge = () => run('gh', 'api', `repos/${slug}/pulls/${pull.number}/merge`, '-X', 'PUT', '-f', 'merge_method=merge');
 let merged = merge();
 for (let i = 0; merged.status !== 0 && i < 3 && takeMain(); i++) {
@@ -65,4 +67,4 @@ for (let i = 0; merged.status !== 0 && i < 3 && takeMain(); i++) {
 if (merged.status !== 0) rejected(merged.stderr || merged.stdout, { 'プルリクエスト': pull.html_url });
 // 完了の確かめが origin/main と比べるので、マージ後の main を取得しておく
 git('fetch', 'origin', 'main');
-finish({ '反映': 'main に反映', 'sha': JSON.parse(merged.stdout).sha, 'プルリクエスト': pull.html_url });
+finish({ '反映': 'main に反映', 'sha': git('rev-parse', 'origin/main').stdout.trim(), 'プルリクエスト': pull.html_url });

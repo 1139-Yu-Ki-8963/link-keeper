@@ -7,11 +7,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { COLUMNS, fail } from './ledger.mjs';
+import { COLUMNS, fail, readJson } from './ledger.mjs';
 
 const [repo, tmp] = process.argv.slice(2);
 if (!repo || !tmp) fail('引数が足りない。', 'report-result.mjs "<フォルダ>" "<一時フォルダ>" の形で実行する。', 2);
-const read = (name) => (fs.existsSync(path.join(tmp, name)) ? JSON.parse(fs.readFileSync(path.join(tmp, name), 'utf8')) : null);
+const read = (name) => (fs.existsSync(path.join(tmp, name)) ? readJson(path.join(tmp, name)) : null);
 const urls = read('urls.json');
 const records = read('分類の結果.json') ?? { '記事': [], '読めなかった URL': [] };
 const added = read('added.json');
@@ -30,8 +30,11 @@ function publishState() {
   for (let i = 0; i < TRIES; i++) {
     const result = spawnSync('gh', ['api', `repos/${owner}/${name}/actions/runs?head_sha=${published.sha}`], { cwd: repo, encoding: 'utf8' });
     if (result.status !== 0) break;
-    const run = JSON.parse(result.stdout).workflow_runs?.find((r) => r.name === 'pages build and deployment');
+    let runs;
+    try { runs = JSON.parse(result.stdout).workflow_runs; } catch { break; }
+    const run = runs?.find((r) => r.name === 'pages build and deployment');
     if (run?.status === 'completed') return run.conclusion === 'success' ? '公開済み(確認済み)' : `未公開(公開の実行が ${run.conclusion})`;
+    // スクリプトは同期の処理だけで書くので、待ちも同期の Atomics.wait で行う
     if (i + 1 < TRIES) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, INTERVAL);
   }
   return 'main に反映済み(公開の状態は未確認)';
@@ -42,6 +45,7 @@ const lines = ['**登録結果**'];
 const list = added?.added ?? [];
 for (const a of list) {
   lines.push('', `**${a['タイトル']}**`);
+  // タイトルは見出し、日付とメモは公開の確認に使わないので、URL からテーマまでの欄を出す
   for (const column of COLUMNS.slice(1, 9)) if (column !== 'メモ') lines.push(`- ${column}: ${[a[column]].flat().join(', ') || 'なし'}`);
   if (a['分類の迷い']) lines.push(`- 分類の迷い: ${a['分類の迷い']}`);
 }

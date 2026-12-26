@@ -36,7 +36,8 @@ export function normalizeUrl(text) {
 }
 
 export function readLedger(repo) {
-  const text = fs.readFileSync(path.join(repo, LEDGER), 'utf8');
+  let text;
+  try { text = fs.readFileSync(path.join(repo, LEDGER), 'utf8'); } catch (e) { fail(`${LEDGER} を読めない(${e.message})。`, 'link-keeper のリポジトリで開き直してから、もう一度実行する。'); }
   const lines = text.split('\n');
   const head = lines.findIndex((l) => l.startsWith('| タイトル | URL |'));
   if (head < 0) fail('蓄積簿の表の見出しの行がない。', `${LEDGER} の表を確かめてから、もう一度実行する。`);
