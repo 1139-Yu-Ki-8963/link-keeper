@@ -29,4 +29,6 @@
 
 ## データ追加方法
 
-`Skill("registering-link-keeper-articles")` でリソース蓄積簿に追記し、`npm run build` でデータを埋め込み、`main` への反映(GitHub Pages の公開)まで進める。手元の Mac でも、クラウドのセッションでも使える。
+ユーザーの発言が記事や資料の URL だけのときと、URL の登録を頼まれたときは、`Skill("registering-link-keeper-articles")` を呼ぶ。URL だけの発言は、登録の依頼として扱う。
+
+スキルは、リソース蓄積簿に追記し、`npm run build` でデータを埋め込み、`main` への反映(GitHub Pages の公開)まで進める。記事を読めないときは、登録せずに、タイトルと要点をユーザーに聞く。手元の Mac でも、クラウドのセッションでも使える。
