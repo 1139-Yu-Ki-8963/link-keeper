@@ -7,12 +7,12 @@
 ## 技術スタック
 
 - 配信: GitHub Pages（静的 HTML）
-- データ源: Markdown 表（docs/リソース蓄積簿.md）
+- データ源: SQLite の行（data/links.sql。表の形は data/schema.sql）
 - ビルド: Node.js スクリプト（scripts/build-catalog.mjs）
 - フロントエンド: 素の HTML + CSS + JavaScript（フレームワークなし）
 - テーマ: ダーク/ライト両対応（CSS カスタムプロパティ）
 
-外部サービス・認証・DB なし。ローカルの `npm run build` で蓄積簿データを index.html に埋め込み、push で GitHub Pages に反映。
+外部サービス・認証・DB サーバーなし。ローカルの `npm run build` でdata/links.sql のデータを index.html に埋め込み、push で GitHub Pages に反映。
 
 ## 設定索引
 
@@ -22,7 +22,8 @@
 
 | ディレクトリ名 | 用途 |
 |---|---|
-| docs | リソース蓄積簿（データの正本） |
+| data | 資料と分類の DB（データの正本） |
+| docs | 移行前の記録（archive/） |
 | scripts | ビルドスクリプト |
 
 ## サブディレクトリ許可リスト

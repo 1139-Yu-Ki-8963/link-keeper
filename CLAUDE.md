@@ -7,7 +7,7 @@
 | 領域 | 採用 |
 |---|---|
 | 配信 | GitHub Pages（静的 HTML） |
-| データ源 | Markdown 表（docs/リソース蓄積簿.md） |
+| データ源 | SQLite の行（data/links.sql。表の形は data/schema.sql） |
 | ビルド | Node.js スクリプト（scripts/build-catalog.mjs） |
 | フロントエンド | 素の HTML + CSS + JavaScript（フレームワークなし） |
 | テーマ | ダーク/ライト両対応（CSS カスタムプロパティ） |
@@ -18,12 +18,13 @@
 
 | 目的 | コマンド |
 |---|---|
-| ビルド | `npm run build`（蓄積簿 → index.html にデータ埋め込み） |
+| ビルド | `npm run build`（data/links.sql → index.html にデータ埋め込み） |
 | ローカルプレビュー | `python3 -m http.server 8100` |
 
 ## ディレクトリ
 
-- `docs/` — リソース蓄積簿（データの正本）
+- `data/` — 資料と分類の DB（データの正本）。分類の増やし方は README.md にある
+- `docs/archive/` — 移行前のリソース蓄積簿（変えない）
 - `scripts/` — ビルドスクリプト
 - `index.html` — アプリ本体（単一ファイル）
 
@@ -31,4 +32,4 @@
 
 ユーザーの発言が記事や資料の URL だけのときと、URL の登録を頼まれたときは、`Skill("registering-link-keeper-articles")` を呼ぶ。URL だけの発言は、登録の依頼として扱う。
 
-スキルは、リソース蓄積簿に追記し、`npm run build` でデータを埋め込み、`main` への反映(GitHub Pages の公開)まで進める。記事を読めないときは、登録せずに、タイトルと要点をユーザーに聞く。手元の Mac でも、クラウドのセッションでも使える。
+スキルは、資料の DB に追記し、`npm run build` でデータを埋め込み、`main` への反映(GitHub Pages の公開)まで進める。記事を読めないときは、登録せずに、タイトルと要点をユーザーに聞く。手元の Mac でも、クラウドのセッションでも使える。

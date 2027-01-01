@@ -11,7 +11,7 @@ import path from 'node:path';
 import { article, makeRepo, writeRecords } from './fixture.mjs';
 
 const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'link-keeper-test-'));
-const ledger = (work) => fs.readFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), 'utf8');
+const ledger = (work) => fs.readFileSync(path.join(work, 'data', 'links.sql'), 'utf8');
 const NEW = 'https://example.com/new';
 try {
   const r = makeRepo(tmp);

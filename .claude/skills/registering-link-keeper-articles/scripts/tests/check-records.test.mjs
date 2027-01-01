@@ -11,7 +11,7 @@ import path from 'node:path';
 import { article, makeRepo, writeRecords } from './fixture.mjs';
 
 const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'link-keeper-test-'));
-const ledger = (work) => fs.readFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), 'utf8');
+const ledger = (work) => fs.readFileSync(path.join(work, 'data', 'links.sql'), 'utf8');
 const NEW = 'https://example.com/new';
 try {
   const r = makeRepo(tmp);
@@ -22,6 +22,12 @@ try {
   assert.equal(JSON.parse(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).stdout)['登録する件数'], 0);
   writeRecords(r.tmpDir, [article(NEW, { '種類': '漫画' })]);
   assert.equal(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status, 1);
+  // 分類の軸と値は、DB の行を足すだけで使えるようになる
+  fs.appendFileSync(path.join(r.work, 'data', 'links.sql'), "INSERT INTO axis VALUES ('scene', '使う場面', 9, 1, 0, 1, 'select', NULL);\nINSERT INTO term VALUES (9, 'scene', NULL, '調べる', NULL, 1, 0);\nINSERT INTO term VALUES (10, 'scene', NULL, '古い値', NULL, 2, 1);\n");
+  writeRecords(r.tmpDir, [article(NEW, { '使う場面': ['調べる'] })]);
+  assert.equal(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status, 0, '足した軸と値を使える');
+  writeRecords(r.tmpDir, [article(NEW, { '使う場面': ['古い値'] })]);
+  assert.equal(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status, 1, '使うのをやめた値は外れ');
   writeRecords(r.tmpDir, []);
   assert.equal(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status, 1, 'URL の抜けは外れ');
   console.log('check-records.test.mjs: すべて合格');
