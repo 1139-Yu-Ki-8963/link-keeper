@@ -211,7 +211,8 @@ const VOCAB = {
     "コンテキストエンジニアリング",
     "ナレッジ管理",
     "プロジェクト管理",
-    "Web調査"
+    "Web調査",
+    "AI slop(AI臭さ)"
   ]
 };
 
@@ -628,7 +629,8 @@ const RESOURCES = [
     ],
     "mechanisms": [],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-07-17",
     "isMigrated": true,
@@ -646,7 +648,8 @@ const RESOURCES = [
     ],
     "mechanisms": [],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-07-17",
     "isMigrated": true,
@@ -731,7 +734,8 @@ const RESOURCES = [
     "tools": [],
     "mechanisms": [],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-07-17",
     "isMigrated": true,
@@ -1319,7 +1323,8 @@ const RESOURCES = [
       "Skills"
     ],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-12-15",
     "isMigrated": false,
@@ -1339,7 +1344,8 @@ const RESOURCES = [
       "CLAUDE.md"
     ],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-12-16",
     "isMigrated": false,
@@ -1424,7 +1430,8 @@ const RESOURCES = [
       "Skills"
     ],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-12-17",
     "isMigrated": false,
@@ -1503,7 +1510,8 @@ const RESOURCES = [
       "Skills"
     ],
     "themes": [
-      "ドキュメント改善"
+      "ドキュメント改善",
+      "AI slop(AI臭さ)"
     ],
     "date": "2026-12-20",
     "isMigrated": false,
@@ -1562,6 +1570,191 @@ const RESOURCES = [
     "date": "2026-12-26",
     "isMigrated": false,
     "ai": true
+  },
+  {
+    "title": "documentation-guidelines(enunun/system-development-skills)",
+    "url": "https://github.com/enunun/system-development-skills/tree/main/skills/documentation-guidelines",
+    "description": "作業の会話を知らない読み手に向けて成果物を書くための Agent Skill。会話の経緯を残さない、否定や対比を使わず直接述べる、表記と語り口をそろえる、などの指針を定める",
+    "memo": "",
+    "category": "知識",
+    "type": "リポジトリ",
+    "tools": [],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "minorun365/unslop-ai-text(脱臭炭)",
+    "url": "https://github.com/minorun365/unslop-ai-text",
+    "description": "AI が書いた日本語の不自然な言い回しを直す Agent Skill。ブラウザで開いた Gemini に書き換え案を出してもらい、良い言い回しだけを取り込む",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "iKora128/stop-ai-slop-jp",
+    "url": "https://github.com/iKora128/stop-ai-slop-jp",
+    "description": "日本語の文章から AI 臭を取り除く Claude Skill。立場、主体、構造、語彙、記号の順に直し、5 軸で採点する。hardikpandya/stop-slop の日本語版",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "AnIT012/nihongo",
+    "url": "https://github.com/AnIT012/nihongo",
+    "description": "AI が書く日本語の過剰な敬語、直訳の言葉、意味のズレを減らすスキル。編集前後の数値や必須度のズレを LLM なしで検出する CLI、Hook、MCP も持つ",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills",
+      "Hooks",
+      "MCP"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "Nanako0129/sepia",
+    "url": "https://github.com/Nanako0129/sepia",
+    "description": "AI らしさを消すための Agent Skill。小説は語彙より先に物語の構造を直し、リリースノート、PR の返信、ポストモーテム、技術記事などは媒体ごとの規則で直す",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "MaryCache/tsuzuri",
+    "url": "https://github.com/MaryCache/tsuzuri",
+    "description": "AI エージェントに日本語を書かせるためのスキルと閲覧アプリ。文ごとの執筆意図と文機能を確認し、コメントで修正を依頼できる",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "「AIくささ」の指摘まとめ 2026年版",
+    "url": "https://qiita.com/piijey/items/5e60a15028b305d2f285",
+    "description": "記事 28 件、X の投稿 6 件、推敲スキル 8 件から「AIくさい」と指摘される表現を集め、記号、単語、文、文章などの単位で整理した記事",
+    "memo": "",
+    "category": "情報",
+    "type": "記事",
+    "tools": [],
+    "mechanisms": [],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "kenichiota0711/plain-sheet",
+    "url": "https://github.com/kenichiota0711/plain-sheet",
+    "description": "プロジェクトや仕組みを 1 枚の HTML シートにまとめる Claude の skill。図解、表、グラフ、カードを薄いグレーと細い罫線のスタイルで組む",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "デザイン"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
+  },
+  {
+    "title": "MaryCache/seihon",
+    "url": "https://github.com/MaryCache/seihon",
+    "description": "開発の工程ドキュメントを適切な粒度と統一した用語で作る標準ライブラリと Agent Skill。工程をはみ出した記述や用語の言い換えを検出する",
+    "memo": "",
+    "category": "情報",
+    "type": "リポジトリ",
+    "tools": [
+      "Claude Code"
+    ],
+    "mechanisms": [
+      "Skills"
+    ],
+    "themes": [
+      "AI slop(AI臭さ)",
+      "ドキュメント改善"
+    ],
+    "date": "2027-01-01",
+    "isMigrated": false,
+    "ai": false
   }
 ];
 /*CATALOG-DATA-END*/
