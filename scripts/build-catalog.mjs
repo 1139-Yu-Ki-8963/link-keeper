@@ -1,284 +1,106 @@
+// 目的: リソース蓄積簿の資料と、分類の語彙を、index.html に埋め込む。語彙にない値などの誤りがあれば、何も書かずに止まる。
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const rootDir = resolve(__dirname, "..");
-const catalogPath = resolve(rootDir, "docs/リソース蓄積簿.md");
-const indexPath = resolve(rootDir, "index.html");
+// テストでは、別のフォルダを引数で渡す
+const rootDir = process.argv[2] ? resolve(process.argv[2]) : resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const LEDGER = "docs/リソース蓄積簿.md";
+const VOCAB = "docs/分類の語彙.json";
 
 const START_MARKER = "/*CATALOG-DATA-START*/";
 const END_MARKER = "/*CATALOG-DATA-END*/";
 
-// 蓄積簿への登録日列の新設に伴う移行日。この日付と一致するエントリは
-// 実登録日が不明な既存データ（一括設定）のため、鮮度判定の対象外とする。
+// 登録日の欄を作った日。この日付の資料は、実際の登録日が分からないので、古さを判定しない。
 const MIGRATION_DATE = "2026-07-17";
-
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const REQUIRED = ["タイトル", "URL", "知識区分", "種類", "登録日"];
+const FIXED = ["タイトル", "URL", "説明", "メモ", "カテゴリー", "登録日", "取り込み状況"];
+const MAX_CATEGORIES = 2;
 
-/**
- * テーブル行（`| a | b | ... |`）をセル配列にパースする。
- * ヘッダ行・セパレータ行（`---` を含む）は呼び出し側でスキップ済みの前提。
- */
-function parseRow(line) {
-  const trimmed = line.trim();
-  const withoutEdges = trimmed.replace(/^\|/, "").replace(/\|$/, "");
-  return withoutEdges.split("|").map((cell) => cell.trim());
+const cellsOf = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+const listOf = (cell) => (cell ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+
+// 見出し heading の下の、最初の表を、見出しの行と中身の行に分けて返す
+function tableUnder(lines, heading) {
+  const at = lines.findIndex((l) => l.trim() === heading);
+  const body = at < 0 ? [] : lines.slice(at + 1);
+  const start = body.findIndex((l) => l.startsWith("|") || l.startsWith("#"));
+  if (start < 0 || !body[start].startsWith("|")) throw new Error(`蓄積簿の「${heading}」の下に表がありません`);
+  const rest = body.slice(start);
+  const end = rest.findIndex((l) => !l.startsWith("|"));
+  const rows = (end < 0 ? rest : rest.slice(0, end)).map(cellsOf);
+  return { head: rows[0], rows: rows.slice(2) };
 }
 
-function isTableRow(line) {
-  return line.trim().startsWith("|");
-}
-
-function isSeparatorRow(line) {
-  return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(line.trim());
-}
-
-/**
- * カンマ区切りの複数値セルを配列にパースする。空セル・未定義は空配列。
- */
-function parseMultiValue(cell) {
-  return (cell ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-function parseCatalog(markdown) {
-  const lines = markdown.split(/\r?\n/);
-
-  const categories = [];
-  const types = [];
-  const tools = [];
-  const mechanisms = [];
-  const themes = [];
-  const statuses = [];
-  const resources = [];
-
-  let section = null;
-  let headerSeen = false;
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-
-    if (trimmed.startsWith("### カテゴリ")) {
-      section = "categories";
-      headerSeen = false;
-      continue;
+// 名前の並びを語の id に直す。使わなくなった語は、移す先を知らせて止める
+function termIds(group, names, at, errors) {
+  return names.flatMap((name) => {
+    const term = group.terms.find((t) => t.name === name);
+    if (!term) { errors.push(`${at}: ${group.name}「${name}」は、${VOCAB} にありません`); return []; }
+    if (term.retired) {
+      const to = group.terms.find((t) => t.id === term.movedTo);
+      errors.push(`${at}: ${group.name}「${name}」は、使わなくなった語です${to ? `。「${to.name}」にしてください` : ""}`);
+      return [];
     }
-    if (trimmed.startsWith("### 種類")) {
-      section = "types";
-      headerSeen = false;
-      continue;
-    }
-    if (trimmed.startsWith("### 対象ツール")) {
-      section = "tools";
-      headerSeen = false;
-      continue;
-    }
-    if (trimmed.startsWith("### 仕組み")) {
-      section = "mechanisms";
-      headerSeen = false;
-      continue;
-    }
-    if (trimmed.startsWith("### テーマ")) {
-      section = "themes";
-      headerSeen = false;
-      continue;
-    }
-    if (trimmed.startsWith("### 取り込み状況")) {
-      section = "statuses";
-      headerSeen = false;
-      continue;
-    }
-    if (trimmed.startsWith("## リソース一覧")) {
-      section = "resources";
-      headerSeen = false;
-      continue;
-    }
-    if (trimmed.startsWith("#")) {
-      // 他の見出しに入ったらセクションを離脱する
-      section = null;
-      continue;
-    }
-
-    if (!section || !isTableRow(line)) {
-      continue;
-    }
-
-    if (!headerSeen) {
-      // このテーブルの最初のテーブル行はヘッダ行
-      headerSeen = true;
-      continue;
-    }
-
-    if (isSeparatorRow(line)) {
-      continue;
-    }
-
-    const cells = parseRow(line);
-
-    if (section === "categories") {
-      const [name] = cells;
-      if (name) categories.push(name);
-    } else if (section === "types") {
-      const [name] = cells;
-      if (name) types.push(name);
-    } else if (section === "tools") {
-      const [name] = cells;
-      if (name) tools.push(name);
-    } else if (section === "mechanisms") {
-      const [name] = cells;
-      if (name) mechanisms.push(name);
-    } else if (section === "themes") {
-      const [name] = cells;
-      if (name) themes.push(name);
-    } else if (section === "statuses") {
-      const [name] = cells;
-      if (name) statuses.push(name);
-    } else if (section === "resources") {
-      const [
-        title,
-        url,
-        description,
-        memo,
-        category,
-        type,
-        tool,
-        mechanism,
-        theme,
-        date,
-        status,
-        aiContext,
-      ] = cells;
-      if (title) {
-        resources.push({
-          title,
-          url: url ?? "",
-          description: description ?? "",
-          memo: memo ?? "",
-          category: category ?? "",
-          type: type ?? "",
-          tools: parseMultiValue(tool),
-          mechanisms: parseMultiValue(mechanism),
-          themes: parseMultiValue(theme),
-          date: date ?? "",
-          status: status ?? "",
-          aiContext: aiContext ?? "",
-          isMigrated: (date ?? "") === MIGRATION_DATE,
-        });
-      }
-    }
-  }
-
-  return { categories, types, tools, mechanisms, themes, statuses, resources };
-}
-
-/**
- * 蓄積簿から取り込んだデータを検証する。違反があれば全件をエラーメッセージとして
- * 収集し、1件でもあれば例外を投げてビルドを失敗させる（exit 1）。
- */
-function validateResources({ categories, types, tools, mechanisms, themes, statuses, resources }) {
-  const errors = [];
-  const vocabSets = {
-    category: new Set(categories),
-    type: new Set(types),
-    tool: new Set(tools),
-    mechanism: new Set(mechanisms),
-    theme: new Set(themes),
-    status: new Set(statuses),
-  };
-  const seenUrls = new Map();
-
-  resources.forEach((r, i) => {
-    const rowLabel = `${i + 1}行目「${r.title || "(タイトル空)"}」`;
-
-    if (!r.title) errors.push(`${rowLabel}: タイトルが空です`);
-    if (!r.url) errors.push(`${rowLabel}: URL が空です`);
-    if (!r.category) errors.push(`${rowLabel}: カテゴリが空です`);
-    if (!r.type) errors.push(`${rowLabel}: 種類が空です`);
-
-    if (r.url) {
-      if (seenUrls.has(r.url)) {
-        errors.push(
-          `${rowLabel}: URL が ${seenUrls.get(r.url)}行目と重複しています（${r.url}）`,
-        );
-      } else {
-        seenUrls.set(r.url, i + 1);
-      }
-    }
-
-    if (r.category && !vocabSets.category.has(r.category)) {
-      errors.push(`${rowLabel}: カテゴリ「${r.category}」は語彙定義外です`);
-    }
-    if (r.type && !vocabSets.type.has(r.type)) {
-      errors.push(`${rowLabel}: 種類「${r.type}」は語彙定義外です`);
-    }
-    for (const t of r.tools) {
-      if (!vocabSets.tool.has(t)) {
-        errors.push(`${rowLabel}: 対象ツール「${t}」は語彙定義外です`);
-      }
-    }
-    for (const m of r.mechanisms) {
-      if (!vocabSets.mechanism.has(m)) {
-        errors.push(`${rowLabel}: 仕組み「${m}」は語彙定義外です`);
-      }
-    }
-    for (const th of r.themes) {
-      if (!vocabSets.theme.has(th)) {
-        errors.push(`${rowLabel}: テーマ「${th}」は語彙定義外です`);
-      }
-    }
-
-    if (r.aiContext && r.aiContext !== "○") {
-      errors.push(`${rowLabel}: AIコンテキストの値「${r.aiContext}」は、○ か空欄にしてください`);
-    }
-
-    if (r.status && !vocabSets.status.has(r.status)) {
-      errors.push(`${rowLabel}: 取り込み状況「${r.status}」は語彙定義外です`);
-    }
-
-    if (!r.date) {
-      errors.push(`${rowLabel}: 登録日が空です`);
-    } else if (!DATE_PATTERN.test(r.date)) {
-      errors.push(`${rowLabel}: 登録日「${r.date}」が YYYY-MM-DD 形式ではありません`);
-    }
+    return [term.id];
   });
+}
 
-  if (errors.length) {
-    throw new Error(`蓄積簿データの検証に失敗しました:\n- ${errors.join("\n- ")}`);
-  }
+function readResources(markdown, vocab) {
+  const lines = markdown.split(/\r?\n/);
+  const { head, rows } = tableUnder(lines, "## リソース一覧");
+  const statuses = tableUnder(lines, "### 取り込み状況").rows.map(([name]) => name);
+  const categories = new Set(vocab.categories.map((c) => c.name));
+  const groupOf = new Map(vocab.groups.map((g) => [g.name, g]));
+  const errors = [];
+
+  FIXED.filter((name) => !head.includes(name)).forEach((name) => errors.push(`表に「${name}」の列がありません`));
+  head.filter((name) => !FIXED.includes(name) && !groupOf.has(name)).forEach((name) => errors.push(`表の列「${name}」は、${VOCAB} のグループにありません`));
+
+  const seen = new Map();
+  const resources = rows.map((cells, i) => {
+    const r = Object.fromEntries(head.map((name, n) => [name, cells[n] ?? ""]));
+    const at = `${i + 1}行目「${r["タイトル"] || "(タイトル空)"}」`;
+    if (cells.length !== head.length) errors.push(`${at}: 列の数が ${cells.length} で、見出しの ${head.length} と違います`);
+    REQUIRED.filter((name) => !r[name]).forEach((name) => errors.push(`${at}: ${name}が空です`));
+    if (r.URL && seen.has(r.URL)) errors.push(`${at}: URL が ${seen.get(r.URL)}行目と重複しています（${r.URL}）`);
+    else seen.set(r.URL, i + 1);
+    if (r["登録日"] && !DATE_PATTERN.test(r["登録日"])) errors.push(`${at}: 登録日「${r["登録日"]}」が YYYY-MM-DD 形式ではありません`);
+    if (r["取り込み状況"] && !statuses.includes(r["取り込み状況"])) errors.push(`${at}: 取り込み状況「${r["取り込み状況"]}」は、蓄積簿の語彙定義にありません`);
+
+    const cats = listOf(r["カテゴリー"]);
+    cats.filter((c) => !categories.has(c)).forEach((c) => errors.push(`${at}: カテゴリー「${c}」は、${VOCAB} にありません`));
+    if (cats.length > MAX_CATEGORIES) errors.push(`${at}: カテゴリーは ${MAX_CATEGORIES} つまでです`);
+
+    const tags = {};
+    head.filter((name) => groupOf.has(name)).forEach((name) => {
+      const ids = termIds(groupOf.get(name), listOf(r[name]), at, errors);
+      if (ids.length) tags[groupOf.get(name).key] = ids;
+    });
+    // 取り込み状況は持ち主の記録なので、公開の画面のデータには埋め込まない
+    return {
+      title: r["タイトル"], url: r.URL, description: r["説明"], memo: r["メモ"], cats, tags,
+      date: r["登録日"], isMigrated: r["登録日"] === MIGRATION_DATE,
+    };
+  });
+  if (errors.length) throw new Error(`蓄積簿データの検証に失敗しました:\n- ${errors.join("\n- ")}`);
+  return resources;
 }
 
 function main() {
-  const markdown = readFileSync(catalogPath, "utf-8");
-  const { categories, types, tools, mechanisms, themes, statuses, resources } =
-    parseCatalog(markdown);
+  const vocab = JSON.parse(readFileSync(resolve(rootDir, VOCAB), "utf-8"));
+  const resources = readResources(readFileSync(resolve(rootDir, LEDGER), "utf-8"), vocab);
 
-  validateResources({ categories, types, tools, mechanisms, themes, statuses, resources });
-
-  const vocab = { categories, types, tools, mechanisms, themes };
-  // 取り込み状況は持ち主の記録なので、公開の画面のデータには埋め込まない。
-  const published = resources.map(({ status, aiContext, ...rest }) => ({ ...rest, ai: aiContext === "○" }));
-
-  const dataBlock = `const VOCAB = ${JSON.stringify(vocab, null, 2)};\n\nconst RESOURCES = ${JSON.stringify(published, null, 2)};`;
-
+  const indexPath = resolve(rootDir, "index.html");
   const html = readFileSync(indexPath, "utf-8");
-  const startIdx = html.indexOf(START_MARKER);
-  const endIdx = html.indexOf(END_MARKER);
+  const start = html.indexOf(START_MARKER);
+  const end = html.indexOf(END_MARKER);
+  if (start === -1 || end === -1) throw new Error(`index.html に ${START_MARKER} / ${END_MARKER} マーカーが見つかりません`);
 
-  if (startIdx === -1 || endIdx === -1) {
-    throw new Error(
-      `index.html に ${START_MARKER} / ${END_MARKER} マーカーが見つかりません`,
-    );
-  }
-
-  const before = html.slice(0, startIdx + START_MARKER.length);
-  const after = html.slice(endIdx);
-  const newHtml = `${before}\n${dataBlock}\n${after}`;
-
-  writeFileSync(indexPath, newHtml, "utf-8");
-
+  const { note, ...words } = vocab;
+  const data = `const VOCAB = ${JSON.stringify(words, null, 2)};\n\nconst RESOURCES = ${JSON.stringify(resources, null, 2)};`;
+  writeFileSync(indexPath, `${html.slice(0, start + START_MARKER.length)}\n${data}\n${html.slice(end)}`, "utf-8");
   console.log(`build 完了: ${resources.length} 件のリソースを埋め込みました`);
 }
 

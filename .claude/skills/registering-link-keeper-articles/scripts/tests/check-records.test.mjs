@@ -22,6 +22,12 @@ try {
   assert.equal(JSON.parse(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).stdout)['登録する件数'], 0);
   writeRecords(r.tmpDir, [article(NEW, { '種類': '漫画' })]);
   assert.equal(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status, 1);
+  const status = (extra) => { writeRecords(r.tmpDir, [article(NEW, extra)]); return r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status; };
+  assert.equal(status({ 'カテゴリー': [] }), 0, '合うカテゴリーがないときは、空でよい');
+  assert.equal(status({ 'カテゴリー': ['テスト', 'コード', '文書'] }), 1, 'カテゴリーは 2 つまで');
+  assert.equal(status({ '話題': ['ない話題'] }), 1, '語彙にない話題は外れ');
+  assert.equal(status({ '話題': ['古い語'] }), 1, '使わなくなった語は外れ');
+  assert.equal(status({ 'テーマ': ['テスト'] }), 1, '前の列の名前は外れ');
   writeRecords(r.tmpDir, []);
   assert.equal(r.run('check-records.mjs', path.join(r.tmpDir, '分類の結果.json')).status, 1, 'URL の抜けは外れ');
   console.log('check-records.test.mjs: すべて合格');

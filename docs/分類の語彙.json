@@ -1,0 +1,706 @@
+{
+ "note": "カテゴリーとタグの語。コマンドで写したファイルなので、手で直さない。",
+ "categories": [
+  {
+   "name": "仕様",
+   "group": "開発"
+  },
+  {
+   "name": "UI",
+   "group": "開発"
+  },
+  {
+   "name": "API",
+   "group": "開発"
+  },
+  {
+   "name": "データ",
+   "group": "開発"
+  },
+  {
+   "name": "コード",
+   "group": "開発"
+  },
+  {
+   "name": "レビュー",
+   "group": "開発"
+  },
+  {
+   "name": "テスト",
+   "group": "開発"
+  },
+  {
+   "name": "セキュリティ",
+   "group": "開発"
+  },
+  {
+   "name": "環境",
+   "group": "開発"
+  },
+  {
+   "name": "運用",
+   "group": "開発"
+  },
+  {
+   "name": "スキルファクトリー",
+   "group": "開発の外"
+  },
+  {
+   "name": "文書",
+   "group": "開発の外"
+  },
+  {
+   "name": "AI の決まり",
+   "group": "開発の外"
+  },
+  {
+   "name": "作業の管理",
+   "group": "開発の外"
+  }
+ ],
+ "groups": [
+  {
+   "key": "handling",
+   "param": "handling",
+   "name": "扱い",
+   "terms": [
+    {
+     "id": "ai-context",
+     "name": "AIコンテキスト"
+    }
+   ]
+  },
+  {
+   "key": "topics",
+   "param": "topic",
+   "name": "話題",
+   "terms": [
+    {
+     "id": "ai-slop",
+     "name": "AI slop(AI臭さ)",
+     "aliases": [
+      "AI slop",
+      "AI臭さ"
+     ]
+    },
+    {
+     "id": "automation",
+     "name": "自動化"
+    },
+    {
+     "id": "team-ci",
+     "name": "チーム・CI"
+    },
+    {
+     "id": "knowledge-management",
+     "name": "ナレッジ管理"
+    },
+    {
+     "id": "context-engineering",
+     "name": "コンテキストエンジニアリング"
+    },
+    {
+     "id": "systems-thinking",
+     "name": "システム思考"
+    },
+    {
+     "id": "web-research",
+     "name": "Web調査"
+    }
+   ]
+  },
+  {
+   "key": "languages",
+   "param": "lang",
+   "name": "言語",
+   "terms": [
+    {
+     "id": "typescript",
+     "name": "TypeScript",
+     "aliases": [
+      "TS"
+     ]
+    },
+    {
+     "id": "javascript",
+     "name": "JavaScript",
+     "aliases": [
+      "JS"
+     ]
+    },
+    {
+     "id": "html",
+     "name": "HTML"
+    },
+    {
+     "id": "css",
+     "name": "CSS"
+    },
+    {
+     "id": "go",
+     "name": "Go",
+     "aliases": [
+      "golang"
+     ]
+    },
+    {
+     "id": "rust",
+     "name": "Rust"
+    },
+    {
+     "id": "python",
+     "name": "Python"
+    },
+    {
+     "id": "php",
+     "name": "PHP"
+    },
+    {
+     "id": "java",
+     "name": "Java"
+    },
+    {
+     "id": "tla-plus",
+     "name": "TLA+"
+    },
+    {
+     "id": "other",
+     "name": "その他"
+    }
+   ]
+  },
+  {
+   "key": "testLevels",
+   "param": "level",
+   "name": "テストレベル",
+   "terms": [
+    {
+     "id": "unit",
+     "name": "単体",
+     "aliases": [
+      "単体テスト",
+      "ユニットテスト",
+      "unit test"
+     ]
+    },
+    {
+     "id": "integration",
+     "name": "結合",
+     "aliases": [
+      "結合テスト",
+      "統合テスト",
+      "integration test"
+     ]
+    },
+    {
+     "id": "system",
+     "name": "総合",
+     "aliases": [
+      "総合テスト",
+      "システムテスト",
+      "system test"
+     ]
+    },
+    {
+     "id": "acceptance",
+     "name": "受け入れ",
+     "aliases": [
+      "受け入れテスト",
+      "受入テスト",
+      "acceptance test"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "testViews",
+   "param": "view",
+   "name": "テストの視点",
+   "terms": [
+    {
+     "id": "black-box",
+     "name": "ブラックボックス",
+     "aliases": [
+      "ブラックボックステスト",
+      "black box"
+     ]
+    },
+    {
+     "id": "white-box",
+     "name": "ホワイトボックス",
+     "aliases": [
+      "ホワイトボックステスト",
+      "white box"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "methods",
+   "param": "method",
+   "name": "手法",
+   "terms": [
+    {
+     "id": "property-based",
+     "name": "プロパティベース",
+     "aliases": [
+      "PBT",
+      "プロパティベーステスト",
+      "property based testing"
+     ]
+    },
+    {
+     "id": "model-based",
+     "name": "モデルベース",
+     "aliases": [
+      "MBT",
+      "モデルベーステスト",
+      "model based testing"
+     ]
+    },
+    {
+     "id": "fuzzing",
+     "name": "ファジング",
+     "aliases": [
+      "ファズテスト",
+      "fuzz"
+     ]
+    },
+    {
+     "id": "oracle-model",
+     "name": "オラクル/参照モデル",
+     "aliases": [
+      "テストオラクル",
+      "参照モデル",
+      "オラクル"
+     ]
+    },
+    {
+     "id": "formal-verification",
+     "name": "形式検証",
+     "aliases": [
+      "形式手法",
+      "formal verification"
+     ]
+    },
+    {
+     "id": "model-checking",
+     "name": "モデル検査",
+     "aliases": [
+      "モデルチェック",
+      "モデルチェッキング",
+      "model checking"
+     ],
+     "parent": "formal-verification"
+    },
+    {
+     "id": "theorem-proving",
+     "name": "定理証明",
+     "aliases": [
+      "theorem proving"
+     ],
+     "parent": "formal-verification"
+    },
+    {
+     "id": "mutation",
+     "name": "ミューテーション",
+     "aliases": [
+      "変異テスト",
+      "ミューテーションテスト",
+      "mutation testing"
+     ]
+    },
+    {
+     "id": "coverage",
+     "name": "カバレッジ",
+     "aliases": [
+      "コードカバレッジ",
+      "網羅率"
+     ]
+    },
+    {
+     "id": "coverage-c0",
+     "name": "C0(命令網羅)",
+     "aliases": [
+      "C0",
+      "命令網羅"
+     ],
+     "parent": "coverage"
+    },
+    {
+     "id": "coverage-c1",
+     "name": "C1(分岐網羅)",
+     "aliases": [
+      "C1",
+      "分岐網羅"
+     ],
+     "parent": "coverage"
+    },
+    {
+     "id": "scenario-based",
+     "name": "シナリオベース",
+     "aliases": [
+      "シナリオテスト"
+     ]
+    },
+    {
+     "id": "equivalence-partitioning",
+     "name": "同値分割",
+     "aliases": [
+      "同値分割法"
+     ]
+    },
+    {
+     "id": "boundary-value",
+     "name": "境界値",
+     "aliases": [
+      "境界値分析",
+      "境界値テスト"
+     ]
+    },
+    {
+     "id": "decision-table",
+     "name": "デシジョンテーブル",
+     "aliases": [
+      "決定表",
+      "デシジョンテーブルテスト"
+     ]
+    },
+    {
+     "id": "state-transition",
+     "name": "状態遷移",
+     "aliases": [
+      "状態遷移テスト"
+     ]
+    },
+    {
+     "id": "orthogonal-array",
+     "name": "直交表"
+    },
+    {
+     "id": "regression",
+     "name": "回帰",
+     "aliases": [
+      "回帰テスト",
+      "リグレッション",
+      "リグレッションテスト"
+     ]
+    },
+    {
+     "id": "snapshot",
+     "name": "スナップショット",
+     "aliases": [
+      "スナップショットテスト"
+     ]
+    },
+    {
+     "id": "visual-regression",
+     "name": "見た目の差分",
+     "aliases": [
+      "VRT",
+      "ビジュアルリグレッション",
+      "ビジュアルリグレッションテスト"
+     ]
+    },
+    {
+     "id": "e2e",
+     "name": "E2E",
+     "aliases": [
+      "E2E テスト",
+      "エンドツーエンド",
+      "end to end"
+     ]
+    },
+    {
+     "id": "contract",
+     "name": "契約",
+     "aliases": [
+      "契約テスト",
+      "コントラクトテスト"
+     ]
+    },
+    {
+     "id": "performance-testing",
+     "name": "性能",
+     "aliases": [
+      "性能テスト",
+      "負荷テスト"
+     ]
+    },
+    {
+     "id": "security",
+     "name": "セキュリティ",
+     "aliases": [
+      "セキュリティテスト"
+     ]
+    },
+    {
+     "id": "accessibility",
+     "name": "アクセシビリティ",
+     "aliases": [
+      "a11y",
+      "アクセシビリティテスト"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "kind",
+   "param": "kind",
+   "name": "種別",
+   "terms": [
+    {
+     "id": "set",
+     "name": "セット"
+    },
+    {
+     "id": "tool",
+     "name": "外部ツール"
+    }
+   ]
+  },
+  {
+   "key": "origin",
+   "param": "origin",
+   "name": "出自",
+   "terms": [
+    {
+     "id": "self",
+     "name": "自作"
+    },
+    {
+     "id": "official",
+     "name": "公式"
+    },
+    {
+     "id": "third-party",
+     "name": "第三者"
+    }
+   ]
+  },
+  {
+   "key": "maturity",
+   "param": "maturity",
+   "name": "成熟度",
+   "terms": [
+    {
+     "id": "stable",
+     "name": "安定"
+    },
+    {
+     "id": "preview",
+     "name": "プレビュー"
+    },
+    {
+     "id": "experimental",
+     "name": "実験"
+    },
+    {
+     "id": "unknown",
+     "name": "不明"
+    }
+   ]
+  },
+  {
+   "key": "adoption",
+   "param": "adoption",
+   "name": "採用",
+   "terms": [
+    {
+     "id": "adopted",
+     "name": "採用済み"
+    },
+    {
+     "id": "candidate",
+     "name": "候補・未承認"
+    },
+    {
+     "id": "rejected",
+     "name": "見送り"
+    }
+   ]
+  },
+  {
+   "key": "acquisition",
+   "param": "get",
+   "name": "入手方法",
+   "terms": [
+    {
+     "id": "zip",
+     "name": "zip"
+    },
+    {
+     "id": "plugin",
+     "name": "プラグイン"
+    },
+    {
+     "id": "builtin",
+     "name": "最初から入っている"
+    },
+    {
+     "id": "npm",
+     "name": "npm"
+    },
+    {
+     "id": "manual",
+     "name": "手動"
+    },
+    {
+     "id": "reference",
+     "name": "参照のみ"
+    }
+   ]
+  },
+  {
+   "key": "tools",
+   "param": "tool",
+   "name": "ツール",
+   "terms": [
+    {
+     "id": "playwright",
+     "name": "Playwright"
+    },
+    {
+     "id": "axe-core",
+     "name": "axe-core",
+     "aliases": [
+      "axe"
+     ]
+    },
+    {
+     "id": "pixelmatch",
+     "name": "pixelmatch"
+    },
+    {
+     "id": "textlint",
+     "name": "textlint"
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo"
+    },
+    {
+     "id": "git",
+     "name": "git"
+    },
+    {
+     "id": "vitest",
+     "name": "Vitest"
+    },
+    {
+     "id": "fast-check",
+     "name": "fast-check"
+    },
+    {
+     "id": "jest",
+     "name": "Jest"
+    },
+    {
+     "id": "bun",
+     "name": "Bun"
+    },
+    {
+     "id": "claude-code",
+     "name": "Claude Code"
+    },
+    {
+     "id": "github",
+     "name": "GitHub"
+    },
+    {
+     "id": "supabase",
+     "name": "Supabase"
+    },
+    {
+     "id": "muse",
+     "name": "Muse"
+    }
+   ]
+  },
+  {
+   "key": "resourceTypes",
+   "param": "type",
+   "name": "種類",
+   "terms": [
+    {
+     "id": "article",
+     "name": "記事"
+    },
+    {
+     "id": "slides",
+     "name": "スライド"
+    },
+    {
+     "id": "repository",
+     "name": "リポジトリ"
+    },
+    {
+     "id": "book",
+     "name": "書籍"
+    },
+    {
+     "id": "video",
+     "name": "動画"
+    },
+    {
+     "id": "web-tool",
+     "name": "ツール"
+    },
+    {
+     "id": "template",
+     "name": "テンプレート"
+    }
+   ]
+  },
+  {
+   "key": "mechanisms",
+   "param": "mechanism",
+   "name": "仕組み",
+   "terms": [
+    {
+     "id": "claude-md",
+     "name": "CLAUDE.md"
+    },
+    {
+     "id": "rules",
+     "name": "Rules"
+    },
+    {
+     "id": "skills",
+     "name": "Skills"
+    },
+    {
+     "id": "hooks",
+     "name": "Hooks"
+    },
+    {
+     "id": "agents",
+     "name": "Agents"
+    },
+    {
+     "id": "workflow",
+     "name": "Workflow"
+    },
+    {
+     "id": "mcp",
+     "name": "MCP"
+    }
+   ]
+  },
+  {
+   "key": "knowledge",
+   "param": "knowledge",
+   "name": "知識区分",
+   "terms": [
+    {
+     "id": "lasting",
+     "name": "知識"
+    },
+    {
+     "id": "current",
+     "name": "情報"
+    }
+   ]
+  }
+ ]
+}

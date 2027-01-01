@@ -14,31 +14,26 @@ const LEDGER = `# 蓄積簿
 
 ## 語彙定義
 
-### カテゴリ
+### 取り込み状況
 
 | 名前 |
 |---|
-| 知識 |
-| 情報 |
-
-### 種類
-
-| 名前 |
-|---|
-| 記事 |
-
-### テーマ
-
-| 名前 |
-|---|
-| テスト |
+| 未検証 |
 
 ## リソース一覧
 
-| タイトル | URL | 説明 | メモ | カテゴリ | 種類 | 対象ツール | 仕組み | テーマ | 登録日 | 取り込み状況 | AIコンテキスト |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 既にある記事 | https://example.com/old | 架空の記事 | | 情報 | 記事 | | | | 2026-01-01 | | |
+| タイトル | URL | 説明 | メモ | カテゴリー | 知識区分 | 種類 | ツール | 仕組み | 話題 | 扱い | 登録日 | 取り込み状況 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 既にある記事 | https://example.com/old | 架空の記事 | | | 情報 | 記事 | | | | | 2026-01-01 | |
 `;
+const group = (key, name, names) => ({ key, param: key, name, terms: names.map((n, i) => ({ id: `${key}-${i}`, name: n })) });
+const VOCAB = {
+  categories: [{ name: 'テスト', group: '開発' }, { name: 'コード', group: '開発' }, { name: '文書', group: '開発の外' }],
+  groups: [
+    group('knowledge', '知識区分', ['知識', '情報']), group('type', '種類', ['記事']), group('tool', 'ツール', ['git']), group('mechanism', '仕組み', ['Skills']), group('handling', '扱い', ['AIコンテキスト']),
+    { key: 'topic', param: 'topic', name: '話題', terms: [{ id: 'auto', name: '自動化' }, { id: 'old', name: '古い語', retired: true, movedTo: 'auto' }] },
+  ],
+};
 const BUILD = `const fs = require('fs');
 const rows = fs.readFileSync('docs/リソース蓄積簿.md', 'utf8').split('## リソース一覧')[1].split('\\n').filter((l) => l.startsWith('|')).slice(2);
 fs.writeFileSync('index.html', '<html>' + rows.length + '</html>\\n');
@@ -57,6 +52,7 @@ export function makeRepo(tmp) {
   git('config', 'commit.gpgsign', 'false');
   fs.mkdirSync(path.join(work, 'docs'));
   fs.writeFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), LEDGER);
+  fs.writeFileSync(path.join(work, 'docs', '分類の語彙.json'), JSON.stringify(VOCAB));
   fs.writeFileSync(path.join(work, 'build.cjs'), BUILD);
   fs.writeFileSync(path.join(work, 'package.json'), '{"scripts":{"build":"node build.cjs"}}\n');
   fs.writeFileSync(path.join(work, 'index.html'), '<html>1</html>\n');
@@ -73,5 +69,5 @@ export function makeRepo(tmp) {
   return { work, origin, tmpDir, git, run };
 }
 
-export const article = (url, extra = {}) => ({ 'タイトル': '架空の新しい記事', 'URL': url, '説明': '架空の説明', 'カテゴリ': '知識', '種類': '記事', 'テーマ': ['テスト'], ...extra });
+export const article = (url, extra = {}) => ({ 'タイトル': '架空の新しい記事', 'URL': url, '説明': '架空の説明', 'カテゴリー': ['テスト'], '知識区分': '知識', '種類': '記事', '話題': ['自動化'], ...extra });
 export const writeRecords = (dir, articles, unreadable = []) => fs.writeFileSync(path.join(dir, '分類の結果.json'), JSON.stringify({ '記事': articles, '読めなかった URL': unreadable }));

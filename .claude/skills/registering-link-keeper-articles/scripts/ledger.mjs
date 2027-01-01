@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 目的: リソース蓄積簿の読み書き、URL の比較、ビルドを行う部品。ほかのスクリプトが import して使う。
 // 引数: なし
-// 読むもの: <リポジトリのフォルダ>/docs/リソース蓄積簿.md
+// 読むもの: <リポジトリのフォルダ>/docs/リソース蓄積簿.md と docs/分類の語彙.json
 // 書くもの: appendAndBuild を呼んだときは、蓄積簿と index.html
 // 終了コード: なし(部品)
 import fs from 'node:fs';
@@ -9,8 +9,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 export const LEDGER = 'docs/リソース蓄積簿.md';
-export const COLUMNS = ['タイトル', 'URL', '説明', 'メモ', 'カテゴリ', '種類', '対象ツール', '仕組み', 'テーマ', '登録日', '取り込み状況', 'AIコンテキスト'];
-export const MULTI = ['対象ツール', '仕組み', 'テーマ'];
+export const VOCAB = 'docs/分類の語彙.json';
+export const COLUMNS = ['タイトル', 'URL', '説明', 'メモ', 'カテゴリー', '知識区分', '種類', 'ツール', '仕組み', '話題', '扱い', '登録日', '取り込み状況'];
+export const MULTI = ['カテゴリー', 'ツール', '仕組み', '話題', '扱い'];
+export const MAX_CATEGORIES = 2;
 
 export function fail(reason, next, code = 1) {
   console.error(`理由: ${reason}`);
@@ -44,9 +46,12 @@ export function readLedger(repo) {
   let end = head + 2;
   while (end < lines.length && lines[end].startsWith('|')) end++;
   const rows = lines.slice(head + 2, end).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
-  const vocabulary = {};
+  const words = readJson(path.join(repo, VOCAB));
+  const vocabulary = { 'カテゴリー': words.categories.map((c) => c.name) };
+  // 使わなくなった語は、新しい資料に付けない
+  for (const g of words.groups) if (COLUMNS.includes(g.name)) vocabulary[g.name] = g.terms.filter((t) => !t.retired).map((t) => t.name);
   let name = null;
-  // 語彙定義は「### 欄の名前」の見出しの下の、1 列の表に値を持つ
+  // 取り込み状況の値だけは、蓄積簿の「### 取り込み状況」の見出しの下の、1 列の表にある
   for (const line of lines.slice(0, head)) {
     const h = line.match(/^### (.+)$/);
     if (h) { name = h[1].trim(); vocabulary[name] = []; continue; }

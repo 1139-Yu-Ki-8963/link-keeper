@@ -45,8 +45,8 @@ const lines = ['**登録結果**'];
 const list = added?.added ?? [];
 for (const a of list) {
   lines.push('', `**${a['タイトル']}**`);
-  // タイトルは見出し、日付とメモは公開の確認に使わないので、URL からテーマまでの欄を出す
-  for (const column of COLUMNS.slice(1, 9)) if (column !== 'メモ') lines.push(`- ${column}: ${[a[column]].flat().join(', ') || 'なし'}`);
+  // タイトルは見出し、日付とメモは公開の確認に使わないので、URL から扱いまでの欄を出す
+  for (const column of COLUMNS.slice(1, COLUMNS.indexOf('登録日'))) if (column !== 'メモ') lines.push(`- ${column}: ${[a[column]].flat().join(', ') || 'なし'}`);
   if (a['分類の迷い']) lines.push(`- 分類の迷い: ${a['分類の迷い']}`);
 }
 lines.push('', `- 登録した件数: ${list.length}`);

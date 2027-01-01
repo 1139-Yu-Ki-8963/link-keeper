@@ -6,7 +6,7 @@
 // 終了コード: 0 は合う。1 は合わない。2 は引数の誤り
 import fs from 'node:fs';
 import path from 'node:path';
-import { COLUMNS, MULTI, fail, normalizeUrl, readJson, readLedger } from './ledger.mjs';
+import { COLUMNS, MAX_CATEGORIES, MULTI, fail, normalizeUrl, readJson, readLedger } from './ledger.mjs';
 
 const [file] = process.argv.slice(2);
 if (!file) fail('引数が足りない。', 'check-records.mjs "<分類の結果.json のパス>" の形で実行する。', 2);
@@ -25,14 +25,14 @@ else {
   articles.forEach((a, i) => {
     const at = `記事[${i}]`;
     for (const key of Object.keys(a)) if (!COLUMNS.includes(key) && key !== '分類の迷い') errors.push(`${at}.${key} は決まっていない欄。消す。`);
-    for (const key of ['タイトル', 'URL', '説明', 'カテゴリ', '種類']) if (typeof a[key] !== 'string' || !a[key].trim()) errors.push(`${at}.${key} が空。値を書く。`);
-    for (const key of ['カテゴリ', '種類', '取り込み状況']) if (a[key] && !ledger.vocabulary[key]?.includes(a[key])) errors.push(`${at}.${key} の「${a[key]}」は語彙定義にない。`);
+    for (const key of ['タイトル', 'URL', '説明', '知識区分', '種類']) if (typeof a[key] !== 'string' || !a[key].trim()) errors.push(`${at}.${key} が空。値を書く。`);
+    for (const key of ['知識区分', '種類', '取り込み状況']) if (a[key] && !ledger.vocabulary[key]?.includes(a[key])) errors.push(`${at}.${key} の「${a[key]}」は語彙定義にない。`);
     for (const key of MULTI) {
       const values = a[key] ?? [];
       if (!Array.isArray(values)) errors.push(`${at}.${key} は配列にする。`);
       else for (const v of values) if (!ledger.vocabulary[key]?.includes(v)) errors.push(`${at}.${key} の「${v}」は語彙定義にない。`);
     }
-    if (a['AIコンテキスト'] && a['AIコンテキスト'] !== '○') errors.push(`${at}.AIコンテキスト は空か「○」にする。`);
+    if (a['カテゴリー']?.length > MAX_CATEGORIES) errors.push(`${at}.カテゴリー は ${MAX_CATEGORIES} つまでにする。`);
     const key = normalizeUrl(a.URL);
     if (!fresh.includes(key)) errors.push(`${at}.URL が、新規の URL の一覧にない。`);
     if (covered.has(key)) errors.push(`${at}.URL が 2 回ある。`);
