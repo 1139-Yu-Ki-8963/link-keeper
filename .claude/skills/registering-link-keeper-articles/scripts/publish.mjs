@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// 目的: リソース蓄積簿と index.html だけをコミットし、origin の main に反映する。競合したら main を取り込んで追記し直す。
+// 目的: 資料の DB の data/links.sql と index.html だけをコミットし、origin の main に反映する。競合したら main を取り込んで追記し直す。
 // 引数: "<リポジトリのフォルダ>" "<一時フォルダのパス>"
-// 読むもの: <一時フォルダのパス>/added.json、docs/リソース蓄積簿.md、git の状態
-// 書くもの: 競合したときの docs/リソース蓄積簿.md と index.html、git のコミット、origin のブランチと main、プルリクエスト、<一時フォルダのパス>/published.json
+// 読むもの: <一時フォルダのパス>/added.json、data/links.sql、git の状態
+// 書くもの: 競合したときの data/links.sql と index.html、git のコミット、origin のブランチと main、プルリクエスト、<一時フォルダのパス>/published.json
 // 終了コード: 0 は反映の結果を書いた(拒否されて未公開のときを含む)。1 は中止。2 は引数の誤り
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,13 +30,13 @@ const commit = git('commit', '-m', message, '--', ...files);
 if (commit.status !== 0) fail(`コミットできない(${(commit.stderr || commit.stdout).trim()})。`, 'git の設定と状態を確かめてから、もう一度実行する。');
 const branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.trim();
 
-function takeMain() {
+async function takeMain() {
   if (git('fetch', 'origin', 'main').status !== 0) return false;
   if (git('merge-base', '--is-ancestor', 'origin/main', 'HEAD').status === 0) return false;
   git('merge', '--no-commit', '--no-ff', 'origin/main');
   // 2 つのファイルは、main の版を元にして自分の行を足し直す。index.html は生成物なので中身を手で直さない
   git('checkout', 'origin/main', '--', ...files);
-  try { appendAndBuild(repo, added); } catch (e) { git('merge', '--abort'); rejected(e.message); }
+  try { await appendAndBuild(repo, added); } catch (e) { git('merge', '--abort'); rejected(e.message); }
   git('add', '--', ...files);
   const done = git('commit', '--no-edit');
   if (done.status !== 0) { git('merge', '--abort'); rejected(done.stderr || done.stdout); }
@@ -45,7 +45,7 @@ function takeMain() {
 
 const target = branch === 'main' ? 'HEAD:main' : branch;
 let push = git('push', 'origin', target);
-for (let i = 0; push.status !== 0 && i < 3 && takeMain(); i++) push = git('push', 'origin', target);
+for (let i = 0; push.status !== 0 && i < 3 && await takeMain(); i++) push = git('push', 'origin', target);
 if (push.status !== 0) rejected(push.stderr);
 if (branch === 'main') finish({ '反映': 'main に反映', 'sha': git('rev-parse', 'HEAD').stdout.trim() });
 
@@ -60,7 +60,7 @@ let pull;
 try { pull = JSON.parse(create.stdout); } catch { rejected('プルリクエストの作成の返り値を読めない。', { 'ブランチ': branch }); }
 const merge = () => run('gh', 'api', `repos/${slug}/pulls/${pull.number}/merge`, '-X', 'PUT', '-f', 'merge_method=merge');
 let merged = merge();
-for (let i = 0; merged.status !== 0 && i < 3 && takeMain(); i++) {
+for (let i = 0; merged.status !== 0 && i < 3 && await takeMain(); i++) {
   if (git('push', 'origin', branch).status !== 0) break;
   merged = merge();
 }

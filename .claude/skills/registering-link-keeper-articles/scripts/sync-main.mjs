@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 目的: 追跡しているファイルに未コミットの変更がないことを確かめ、origin/main を早送りで取り込む。
 // 引数: "<リポジトリの中のフォルダ>"
-// 読むもの: git の状態、docs/リソース蓄積簿.md
+// 読むもの: git の状態、data/links.sql
 // 書くもの: 作業のブランチ(origin/main の早送り)
 // 終了コード: 0 は取り込み済み。1 は中止。2 は引数の誤り
 import fs from 'node:fs';

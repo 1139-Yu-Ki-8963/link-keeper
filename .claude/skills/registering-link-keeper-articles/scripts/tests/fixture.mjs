@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 目的: テストと見本が使う、架空の蓄積簿を持つ git リポジトリと bare の remote と gh の代役を作る部品。
+// 目的: テストと見本が使う、架空の資料の DB を持つ git リポジトリと bare の remote と gh の代役を作る部品。
 // 引数: なし
-// 読むもの: なし
+// 読むもの: リポジトリの data/schema.sql、scripts/links-db.mjs、scripts/build-catalog.mjs、package.json
 // 書くもの: 引数に受けた一時フォルダの下の work、origin.git、bin
 // 終了コード: なし(部品)
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -10,39 +10,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const scripts = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LEDGER = `# 蓄積簿
-
-## 語彙定義
-
-### カテゴリ
-
-| 名前 |
-|---|
-| 知識 |
-| 情報 |
-
-### 種類
-
-| 名前 |
-|---|
-| 記事 |
-
-### テーマ
-
-| 名前 |
-|---|
-| テスト |
-
-## リソース一覧
-
-| タイトル | URL | 説明 | メモ | カテゴリ | 種類 | 対象ツール | 仕組み | テーマ | 登録日 | 取り込み状況 | AIコンテキスト |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 既にある記事 | https://example.com/old | 架空の記事 | | 情報 | 記事 | | | | 2026-01-01 | | |
-`;
-const BUILD = `const fs = require('fs');
-const rows = fs.readFileSync('docs/リソース蓄積簿.md', 'utf8').split('## リソース一覧')[1].split('\\n').filter((l) => l.startsWith('|')).slice(2);
-fs.writeFileSync('index.html', '<html>' + rows.length + '</html>\\n');
-console.log('build 完了: ' + rows.length + ' 件のリソースを埋め込みました');
+// DB を読み書きする部品、表の形、ビルドは、リポジトリにある本物を使い、行だけを架空にする
+const root = path.join(scripts, '..', '..', '..', '..');
+const REAL = ['data/schema.sql', 'scripts/links-db.mjs', 'scripts/build-catalog.mjs', 'package.json'];
+export const DATA = `INSERT INTO axis VALUES ('category', 'カテゴリ', 1, 0, 1, 1, NULL, NULL);
+INSERT INTO axis VALUES ('type', '種類', 2, 0, 1, 1, 'buttons', NULL);
+INSERT INTO axis VALUES ('theme', 'テーマ', 3, 1, 0, 1, 'select', 1);
+INSERT INTO term VALUES (1, 'category', NULL, '知識', NULL, 1, 0);
+INSERT INTO term VALUES (2, 'category', NULL, '情報', NULL, 2, 0);
+INSERT INTO term VALUES (3, 'type', NULL, '記事', NULL, 1, 0);
+INSERT INTO term VALUES (4, 'theme', NULL, 'テスト', NULL, 1, 0);
+INSERT INTO item VALUES (1, '既にある記事', 'https://example.com/old', '架空の記事', '', '2026-01-01', 0);
+INSERT INTO item_term VALUES (1, 'category', 0, 2, 1);
+INSERT INTO item_term VALUES (1, 'type', 0, 3, 2);
 `;
 
 export function makeRepo(tmp) {
@@ -55,11 +35,10 @@ export function makeRepo(tmp) {
   git('config', 'user.email', ['test', 'example.com'].join('@'));
   git('config', 'user.name', 'test');
   git('config', 'commit.gpgsign', 'false');
-  fs.mkdirSync(path.join(work, 'docs'));
-  fs.writeFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), LEDGER);
-  fs.writeFileSync(path.join(work, 'build.cjs'), BUILD);
-  fs.writeFileSync(path.join(work, 'package.json'), '{"scripts":{"build":"node build.cjs"}}\n');
-  fs.writeFileSync(path.join(work, 'index.html'), '<html>1</html>\n');
+  for (const dir of ['data', 'scripts']) fs.mkdirSync(path.join(work, dir));
+  for (const file of REAL) fs.copyFileSync(path.join(root, file), path.join(work, file));
+  fs.writeFileSync(path.join(work, 'data', 'links.sql'), DATA);
+  fs.writeFileSync(path.join(work, 'index.html'), '<html><script>\n/*CATALOG-DATA-START*/\n/*CATALOG-DATA-END*/\n</script></html>\n');
   git('add', '.');
   git('commit', '-q', '-m', 'init');
   git('remote', 'add', 'origin', origin);

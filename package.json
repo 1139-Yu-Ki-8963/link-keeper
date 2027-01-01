@@ -2,7 +2,12 @@
   "name": "link-keeper",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "build": "node scripts/build-catalog.mjs"
+    "build": "node --no-warnings scripts/build-catalog.mjs",
+    "sql": "node --no-warnings scripts/edit-links.mjs",
+    "test": "node --no-warnings --test scripts/tests/*.test.mjs"
   }
 }
