@@ -11,7 +11,7 @@ import path from 'node:path';
 import { article, makeRepo, writeRecords } from './fixture.mjs';
 
 const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'link-keeper-test-'));
-const ledger = (work) => fs.readFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), 'utf8');
+const ledger = (work) => fs.readFileSync(path.join(work, 'data', 'links.sql'), 'utf8');
 const NEW = 'https://example.com/new';
 try {
   const r = makeRepo(tmp);
@@ -20,12 +20,12 @@ try {
   execFileSync('git', ['clone', '-q', r.origin, other]);
   writeRecords(r.tmpDir, [article(NEW)]);
   r.run('add-rows.mjs', r.work, r.tmpDir);
-  fs.appendFileSync(path.join(other, 'docs', 'リソース蓄積簿.md'), '| 別の記事 | https://example.com/other | 架空 | | 情報 | 記事 | | | | 2026-01-01 | | |\n');
+  fs.appendFileSync(path.join(other, 'data', 'links.sql'), "INSERT INTO item VALUES (2, '別の記事', 'https://example.com/other', '架空', '', '2026-01-01');\nINSERT INTO item_term VALUES (2, 'type', 0, 5, 1);\nINSERT INTO item_term VALUES (2, 'knowledge', 0, 7, 2);\n");
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=' + ['t', 'example.com'].join('@'), '-c', 'commit.gpgsign=false', 'commit', '-qam', 'other'], { cwd: other });
   execFileSync('git', ['push', '-q', 'origin', 'main'], { cwd: other });
   const out = r.run('publish.mjs', r.work, r.tmpDir);
   assert.equal(JSON.parse(out.stdout)['反映'], 'main に反映', out.stdout + out.stderr);
-  const main = execFileSync('git', ['show', 'main:docs/リソース蓄積簿.md'], { cwd: r.origin, encoding: 'utf8' });
+  const main = execFileSync('git', ['show', 'main:data/links.sql'], { cwd: r.origin, encoding: 'utf8' });
   assert.ok(main.includes('example.com/other') && main.includes('example.com/new'), '両方の行が残る');
   writeRecords(r.tmpDir, [article('https://example.com/third')]);
   r.run('add-rows.mjs', r.work, r.tmpDir);

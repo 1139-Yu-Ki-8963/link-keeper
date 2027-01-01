@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { COLUMNS, fail, readJson } from './ledger.mjs';
+import { fail, readJson } from './ledger.mjs';
 
 const [repo, tmp] = process.argv.slice(2);
 if (!repo || !tmp) fail('引数が足りない。', 'report-result.mjs "<フォルダ>" "<一時フォルダ>" の形で実行する。', 2);
@@ -45,8 +45,8 @@ const lines = ['**登録結果**'];
 const list = added?.added ?? [];
 for (const a of list) {
   lines.push('', `**${a['タイトル']}**`);
-  // タイトルは見出し、日付とメモは公開の確認に使わないので、URL から扱いまでの欄を出す
-  for (const column of COLUMNS.slice(1, COLUMNS.indexOf('登録日'))) if (column !== 'メモ') lines.push(`- ${column}: ${[a[column]].flat().join(', ') || 'なし'}`);
+  // タイトルは見出し、日付とメモは公開の確認に使わないので、URL と説明と、公開する軸の欄を出す
+  for (const column of ['URL', '説明', ...added.axes]) lines.push(`- ${column}: ${[a[column] ?? []].flat().join(', ') || 'なし'}`);
   if (a['分類の迷い']) lines.push(`- 分類の迷い: ${a['分類の迷い']}`);
 }
 lines.push('', `- 登録した件数: ${list.length}`);

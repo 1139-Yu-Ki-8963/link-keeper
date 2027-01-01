@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 目的: テストと見本が使う、架空の蓄積簿を持つ git リポジトリと bare の remote と gh の代役を作る部品。
+// 目的: テストと見本が使う、架空の資料の DB を持つ git リポジトリと bare の remote と gh の代役を作る部品。
 // 引数: なし
-// 読むもの: なし
+// 読むもの: リポジトリの data/schema.sql、scripts/links-db.mjs、scripts/build-catalog.mjs、package.json
 // 書くもの: 引数に受けた一時フォルダの下の work、origin.git、bin
 // 終了コード: なし(部品)
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -10,34 +10,23 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const scripts = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LEDGER = `# 蓄積簿
-
-## 語彙定義
-
-### 取り込み状況
-
-| 名前 |
-|---|
-| 未検証 |
-
-## リソース一覧
-
-| タイトル | URL | 説明 | メモ | カテゴリー | 知識区分 | 種類 | ツール | 仕組み | 話題 | 扱い | 登録日 | 取り込み状況 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 既にある記事 | https://example.com/old | 架空の記事 | | | 情報 | 記事 | | | | | 2026-01-01 | |
-`;
-const group = (key, name, names) => ({ key, param: key, name, terms: names.map((n, i) => ({ id: `${key}-${i}`, name: n })) });
-const VOCAB = {
-  categories: [{ name: 'テスト', group: '開発' }, { name: 'コード', group: '開発' }, { name: '文書', group: '開発の外' }],
-  groups: [
-    group('knowledge', '知識区分', ['知識', '情報']), group('type', '種類', ['記事']), group('tool', 'ツール', ['git']), group('mechanism', '仕組み', ['Skills']), group('handling', '扱い', ['AIコンテキスト']),
-    { key: 'topic', param: 'topic', name: '話題', terms: [{ id: 'auto', name: '自動化' }, { id: 'old', name: '古い語', retired: true, movedTo: 'auto' }] },
-  ],
-};
-const BUILD = `const fs = require('fs');
-const rows = fs.readFileSync('docs/リソース蓄積簿.md', 'utf8').split('## リソース一覧')[1].split('\\n').filter((l) => l.startsWith('|')).slice(2);
-fs.writeFileSync('index.html', '<html>' + rows.length + '</html>\\n');
-console.log('build 完了: ' + rows.length + ' 件のリソースを埋め込みました');
+// DB を読み書きする部品、表の形、ビルドは、リポジトリにある本物を使い、行だけを架空にする
+const root = path.join(scripts, '..', '..', '..', '..');
+const REAL = ['data/schema.sql', 'scripts/links-db.mjs', 'scripts/build-catalog.mjs', 'package.json'];
+export const DATA = `INSERT INTO axis VALUES ('cat', 'カテゴリー', 1, 1, 0, 1, 'list', 1, 2);
+INSERT INTO axis VALUES ('topic', '話題', 2, 1, 0, 1, 'tag', 2, NULL);
+INSERT INTO axis VALUES ('type', '種類', 3, 0, 1, 1, 'tag', NULL, NULL);
+INSERT INTO axis VALUES ('knowledge', '知識区分', 4, 0, 1, 1, 'tag', NULL, NULL);
+INSERT INTO term VALUES (1, 'cat', NULL, 'テスト', 'テスト', '開発', NULL, 1, 0);
+INSERT INTO term VALUES (2, 'cat', NULL, 'コード', 'コード', '開発', NULL, 2, 0);
+INSERT INTO term VALUES (3, 'cat', NULL, '文書', '文書', '開発の外', NULL, 3, 0);
+INSERT INTO term VALUES (4, 'topic', NULL, 'automation', '自動化', NULL, NULL, 1, 0);
+INSERT INTO term VALUES (5, 'type', NULL, 'article', '記事', NULL, NULL, 1, 0);
+INSERT INTO term VALUES (6, 'knowledge', NULL, 'lasting', '知識', NULL, NULL, 1, 0);
+INSERT INTO term VALUES (7, 'knowledge', NULL, 'current', '情報', NULL, NULL, 2, 0);
+INSERT INTO item VALUES (1, '既にある記事', 'https://example.com/old', '架空の記事', '', '2026-01-01');
+INSERT INTO item_term VALUES (1, 'type', 0, 5, 1);
+INSERT INTO item_term VALUES (1, 'knowledge', 0, 7, 2);
 `;
 
 export function makeRepo(tmp) {
@@ -50,12 +39,10 @@ export function makeRepo(tmp) {
   git('config', 'user.email', ['test', 'example.com'].join('@'));
   git('config', 'user.name', 'test');
   git('config', 'commit.gpgsign', 'false');
-  fs.mkdirSync(path.join(work, 'docs'));
-  fs.writeFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), LEDGER);
-  fs.writeFileSync(path.join(work, 'docs', '分類の語彙.json'), JSON.stringify(VOCAB));
-  fs.writeFileSync(path.join(work, 'build.cjs'), BUILD);
-  fs.writeFileSync(path.join(work, 'package.json'), '{"scripts":{"build":"node build.cjs"}}\n');
-  fs.writeFileSync(path.join(work, 'index.html'), '<html>1</html>\n');
+  for (const dir of ['data', 'scripts']) fs.mkdirSync(path.join(work, dir));
+  for (const file of REAL) fs.copyFileSync(path.join(root, file), path.join(work, file));
+  fs.writeFileSync(path.join(work, 'data', 'links.sql'), DATA);
+  fs.writeFileSync(path.join(work, 'index.html'), '<html><script>\n/*CATALOG-DATA-START*/\n/*CATALOG-DATA-END*/\n</script></html>\n');
   git('add', '.');
   git('commit', '-q', '-m', 'init');
   git('remote', 'add', 'origin', origin);

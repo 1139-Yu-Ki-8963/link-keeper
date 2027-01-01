@@ -190,711 +190,447 @@
 
 <script>
 /*CATALOG-DATA-START*/
-const VOCAB = {
-  "categories": [
-    {
-      "name": "仕様",
-      "group": "開発"
-    },
-    {
-      "name": "UI",
-      "group": "開発"
-    },
-    {
-      "name": "API",
-      "group": "開発"
-    },
-    {
-      "name": "データ",
-      "group": "開発"
-    },
-    {
-      "name": "コード",
-      "group": "開発"
-    },
-    {
-      "name": "レビュー",
-      "group": "開発"
-    },
-    {
-      "name": "テスト",
-      "group": "開発"
-    },
-    {
-      "name": "セキュリティ",
-      "group": "開発"
-    },
-    {
-      "name": "環境",
-      "group": "開発"
-    },
-    {
-      "name": "運用",
-      "group": "開発"
-    },
-    {
-      "name": "スキルファクトリー",
-      "group": "開発の外"
-    },
-    {
-      "name": "文書",
-      "group": "開発の外"
-    },
-    {
-      "name": "AI の決まり",
-      "group": "開発の外"
-    },
-    {
-      "name": "作業の管理",
-      "group": "開発の外"
-    }
-  ],
-  "groups": [
-    {
-      "key": "handling",
-      "param": "handling",
-      "name": "扱い",
-      "terms": [
-        {
-          "id": "ai-context",
-          "name": "AIコンテキスト"
-        }
-      ]
-    },
-    {
-      "key": "topics",
-      "param": "topic",
-      "name": "話題",
-      "terms": [
-        {
-          "id": "ai-slop",
-          "name": "AI slop(AI臭さ)",
-          "aliases": [
-            "AI slop",
-            "AI臭さ"
-          ]
-        },
-        {
-          "id": "automation",
-          "name": "自動化"
-        },
-        {
-          "id": "team-ci",
-          "name": "チーム・CI"
-        },
-        {
-          "id": "knowledge-management",
-          "name": "ナレッジ管理"
-        },
-        {
-          "id": "context-engineering",
-          "name": "コンテキストエンジニアリング"
-        },
-        {
-          "id": "systems-thinking",
-          "name": "システム思考"
-        },
-        {
-          "id": "web-research",
-          "name": "Web調査"
-        }
-      ]
-    },
-    {
-      "key": "languages",
-      "param": "lang",
-      "name": "言語",
-      "terms": [
-        {
-          "id": "typescript",
-          "name": "TypeScript",
-          "aliases": [
-            "TS"
-          ]
-        },
-        {
-          "id": "javascript",
-          "name": "JavaScript",
-          "aliases": [
-            "JS"
-          ]
-        },
-        {
-          "id": "html",
-          "name": "HTML"
-        },
-        {
-          "id": "css",
-          "name": "CSS"
-        },
-        {
-          "id": "go",
-          "name": "Go",
-          "aliases": [
-            "golang"
-          ]
-        },
-        {
-          "id": "rust",
-          "name": "Rust"
-        },
-        {
-          "id": "python",
-          "name": "Python"
-        },
-        {
-          "id": "php",
-          "name": "PHP"
-        },
-        {
-          "id": "java",
-          "name": "Java"
-        },
-        {
-          "id": "tla-plus",
-          "name": "TLA+"
-        },
-        {
-          "id": "other",
-          "name": "その他"
-        }
-      ]
-    },
-    {
-      "key": "testLevels",
-      "param": "level",
-      "name": "テストレベル",
-      "terms": [
-        {
-          "id": "unit",
-          "name": "単体",
-          "aliases": [
-            "単体テスト",
-            "ユニットテスト",
-            "unit test"
-          ]
-        },
-        {
-          "id": "integration",
-          "name": "結合",
-          "aliases": [
-            "結合テスト",
-            "統合テスト",
-            "integration test"
-          ]
-        },
-        {
-          "id": "system",
-          "name": "総合",
-          "aliases": [
-            "総合テスト",
-            "システムテスト",
-            "system test"
-          ]
-        },
-        {
-          "id": "acceptance",
-          "name": "受け入れ",
-          "aliases": [
-            "受け入れテスト",
-            "受入テスト",
-            "acceptance test"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "testViews",
-      "param": "view",
-      "name": "テストの視点",
-      "terms": [
-        {
-          "id": "black-box",
-          "name": "ブラックボックス",
-          "aliases": [
-            "ブラックボックステスト",
-            "black box"
-          ]
-        },
-        {
-          "id": "white-box",
-          "name": "ホワイトボックス",
-          "aliases": [
-            "ホワイトボックステスト",
-            "white box"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "methods",
-      "param": "method",
-      "name": "手法",
-      "terms": [
-        {
-          "id": "property-based",
-          "name": "プロパティベース",
-          "aliases": [
-            "PBT",
-            "プロパティベーステスト",
-            "property based testing"
-          ]
-        },
-        {
-          "id": "model-based",
-          "name": "モデルベース",
-          "aliases": [
-            "MBT",
-            "モデルベーステスト",
-            "model based testing"
-          ]
-        },
-        {
-          "id": "fuzzing",
-          "name": "ファジング",
-          "aliases": [
-            "ファズテスト",
-            "fuzz"
-          ]
-        },
-        {
-          "id": "oracle-model",
-          "name": "オラクル/参照モデル",
-          "aliases": [
-            "テストオラクル",
-            "参照モデル",
-            "オラクル"
-          ]
-        },
-        {
-          "id": "formal-verification",
-          "name": "形式検証",
-          "aliases": [
-            "形式手法",
-            "formal verification"
-          ]
-        },
-        {
-          "id": "model-checking",
-          "name": "モデル検査",
-          "aliases": [
-            "モデルチェック",
-            "モデルチェッキング",
-            "model checking"
-          ],
-          "parent": "formal-verification"
-        },
-        {
-          "id": "theorem-proving",
-          "name": "定理証明",
-          "aliases": [
-            "theorem proving"
-          ],
-          "parent": "formal-verification"
-        },
-        {
-          "id": "mutation",
-          "name": "ミューテーション",
-          "aliases": [
-            "変異テスト",
-            "ミューテーションテスト",
-            "mutation testing"
-          ]
-        },
-        {
-          "id": "coverage",
-          "name": "カバレッジ",
-          "aliases": [
-            "コードカバレッジ",
-            "網羅率"
-          ]
-        },
-        {
-          "id": "coverage-c0",
-          "name": "C0(命令網羅)",
-          "aliases": [
-            "C0",
-            "命令網羅"
-          ],
-          "parent": "coverage"
-        },
-        {
-          "id": "coverage-c1",
-          "name": "C1(分岐網羅)",
-          "aliases": [
-            "C1",
-            "分岐網羅"
-          ],
-          "parent": "coverage"
-        },
-        {
-          "id": "scenario-based",
-          "name": "シナリオベース",
-          "aliases": [
-            "シナリオテスト"
-          ]
-        },
-        {
-          "id": "equivalence-partitioning",
-          "name": "同値分割",
-          "aliases": [
-            "同値分割法"
-          ]
-        },
-        {
-          "id": "boundary-value",
-          "name": "境界値",
-          "aliases": [
-            "境界値分析",
-            "境界値テスト"
-          ]
-        },
-        {
-          "id": "decision-table",
-          "name": "デシジョンテーブル",
-          "aliases": [
-            "決定表",
-            "デシジョンテーブルテスト"
-          ]
-        },
-        {
-          "id": "state-transition",
-          "name": "状態遷移",
-          "aliases": [
-            "状態遷移テスト"
-          ]
-        },
-        {
-          "id": "orthogonal-array",
-          "name": "直交表"
-        },
-        {
-          "id": "regression",
-          "name": "回帰",
-          "aliases": [
-            "回帰テスト",
-            "リグレッション",
-            "リグレッションテスト"
-          ]
-        },
-        {
-          "id": "snapshot",
-          "name": "スナップショット",
-          "aliases": [
-            "スナップショットテスト"
-          ]
-        },
-        {
-          "id": "visual-regression",
-          "name": "見た目の差分",
-          "aliases": [
-            "VRT",
-            "ビジュアルリグレッション",
-            "ビジュアルリグレッションテスト"
-          ]
-        },
-        {
-          "id": "e2e",
-          "name": "E2E",
-          "aliases": [
-            "E2E テスト",
-            "エンドツーエンド",
-            "end to end"
-          ]
-        },
-        {
-          "id": "contract",
-          "name": "契約",
-          "aliases": [
-            "契約テスト",
-            "コントラクトテスト"
-          ]
-        },
-        {
-          "id": "performance-testing",
-          "name": "性能",
-          "aliases": [
-            "性能テスト",
-            "負荷テスト"
-          ]
-        },
-        {
-          "id": "security",
-          "name": "セキュリティ",
-          "aliases": [
-            "セキュリティテスト"
-          ]
-        },
-        {
-          "id": "accessibility",
-          "name": "アクセシビリティ",
-          "aliases": [
-            "a11y",
-            "アクセシビリティテスト"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "kind",
-      "param": "kind",
-      "name": "種別",
-      "terms": [
-        {
-          "id": "set",
-          "name": "セット"
-        },
-        {
-          "id": "tool",
-          "name": "外部ツール"
-        }
-      ]
-    },
-    {
-      "key": "origin",
-      "param": "origin",
-      "name": "出自",
-      "terms": [
-        {
-          "id": "self",
-          "name": "自作"
-        },
-        {
-          "id": "official",
-          "name": "公式"
-        },
-        {
-          "id": "third-party",
-          "name": "第三者"
-        }
-      ]
-    },
-    {
-      "key": "maturity",
-      "param": "maturity",
-      "name": "成熟度",
-      "terms": [
-        {
-          "id": "stable",
-          "name": "安定"
-        },
-        {
-          "id": "preview",
-          "name": "プレビュー"
-        },
-        {
-          "id": "experimental",
-          "name": "実験"
-        },
-        {
-          "id": "unknown",
-          "name": "不明"
-        }
-      ]
-    },
-    {
-      "key": "adoption",
-      "param": "adoption",
-      "name": "採用",
-      "terms": [
-        {
-          "id": "adopted",
-          "name": "採用済み"
-        },
-        {
-          "id": "candidate",
-          "name": "候補・未承認"
-        },
-        {
-          "id": "rejected",
-          "name": "見送り"
-        }
-      ]
-    },
-    {
-      "key": "acquisition",
-      "param": "get",
-      "name": "入手方法",
-      "terms": [
-        {
-          "id": "zip",
-          "name": "zip"
-        },
-        {
-          "id": "plugin",
-          "name": "プラグイン"
-        },
-        {
-          "id": "builtin",
-          "name": "最初から入っている"
-        },
-        {
-          "id": "npm",
-          "name": "npm"
-        },
-        {
-          "id": "manual",
-          "name": "手動"
-        },
-        {
-          "id": "reference",
-          "name": "参照のみ"
-        }
-      ]
-    },
-    {
-      "key": "tools",
-      "param": "tool",
-      "name": "ツール",
-      "terms": [
-        {
-          "id": "playwright",
-          "name": "Playwright"
-        },
-        {
-          "id": "axe-core",
-          "name": "axe-core",
-          "aliases": [
-            "axe"
-          ]
-        },
-        {
-          "id": "pixelmatch",
-          "name": "pixelmatch"
-        },
-        {
-          "id": "textlint",
-          "name": "textlint"
-        },
-        {
-          "id": "hugo",
-          "name": "Hugo"
-        },
-        {
-          "id": "git",
-          "name": "git"
-        },
-        {
-          "id": "vitest",
-          "name": "Vitest"
-        },
-        {
-          "id": "fast-check",
-          "name": "fast-check"
-        },
-        {
-          "id": "jest",
-          "name": "Jest"
-        },
-        {
-          "id": "bun",
-          "name": "Bun"
-        },
-        {
-          "id": "claude-code",
-          "name": "Claude Code"
-        },
-        {
-          "id": "github",
-          "name": "GitHub"
-        },
-        {
-          "id": "supabase",
-          "name": "Supabase"
-        },
-        {
-          "id": "muse",
-          "name": "Muse"
-        }
-      ]
-    },
-    {
-      "key": "resourceTypes",
-      "param": "type",
-      "name": "種類",
-      "terms": [
-        {
-          "id": "article",
-          "name": "記事"
-        },
-        {
-          "id": "slides",
-          "name": "スライド"
-        },
-        {
-          "id": "repository",
-          "name": "リポジトリ"
-        },
-        {
-          "id": "book",
-          "name": "書籍"
-        },
-        {
-          "id": "video",
-          "name": "動画"
-        },
-        {
-          "id": "web-tool",
-          "name": "ツール"
-        },
-        {
-          "id": "template",
-          "name": "テンプレート"
-        }
-      ]
-    },
-    {
-      "key": "mechanisms",
-      "param": "mechanism",
-      "name": "仕組み",
-      "terms": [
-        {
-          "id": "claude-md",
-          "name": "CLAUDE.md"
-        },
-        {
-          "id": "rules",
-          "name": "Rules"
-        },
-        {
-          "id": "skills",
-          "name": "Skills"
-        },
-        {
-          "id": "hooks",
-          "name": "Hooks"
-        },
-        {
-          "id": "agents",
-          "name": "Agents"
-        },
-        {
-          "id": "workflow",
-          "name": "Workflow"
-        },
-        {
-          "id": "mcp",
-          "name": "MCP"
-        }
-      ]
-    },
-    {
-      "key": "knowledge",
-      "param": "knowledge",
-      "name": "知識区分",
-      "terms": [
-        {
-          "id": "lasting",
-          "name": "知識"
-        },
-        {
-          "id": "current",
-          "name": "情報"
-        }
-      ]
-    }
-  ]
-};
+const AXES = [
+  {
+    "id": "cat",
+    "name": "カテゴリー",
+    "filter": "list",
+    "cardSeq": 1,
+    "values": [
+      {
+        "slug": "仕様",
+        "name": "仕様",
+        "heading": "開発",
+        "parent": null,
+        "aliases": [
+          "システム設計"
+        ]
+      },
+      {
+        "slug": "UI",
+        "name": "UI",
+        "heading": "開発",
+        "parent": null,
+        "aliases": [
+          "デザイン"
+        ]
+      },
+      {
+        "slug": "API",
+        "name": "API",
+        "heading": "開発",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "データ",
+        "name": "データ",
+        "heading": "開発",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "コード",
+        "name": "コード",
+        "heading": "開発",
+        "parent": null,
+        "aliases": [
+          "コード品質"
+        ]
+      },
+      {
+        "slug": "レビュー",
+        "name": "レビュー",
+        "heading": "開発",
+        "parent": null,
+        "aliases": [
+          "PRレビュー"
+        ]
+      },
+      {
+        "slug": "テスト",
+        "name": "テスト",
+        "heading": "開発",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "セキュリティ",
+        "name": "セキュリティ",
+        "heading": "開発",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "環境",
+        "name": "環境",
+        "heading": "開発",
+        "parent": null,
+        "aliases": [
+          "開発環境"
+        ]
+      },
+      {
+        "slug": "運用",
+        "name": "運用",
+        "heading": "開発",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "スキルファクトリー",
+        "name": "スキルファクトリー",
+        "heading": "開発の外",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "文書",
+        "name": "文書",
+        "heading": "開発の外",
+        "parent": null,
+        "aliases": [
+          "ドキュメント改善"
+        ]
+      },
+      {
+        "slug": "AI の決まり",
+        "name": "AI の決まり",
+        "heading": "開発の外",
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "作業の管理",
+        "name": "作業の管理",
+        "heading": "開発の外",
+        "parent": null,
+        "aliases": [
+          "プロジェクト管理"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handling",
+    "name": "扱い",
+    "filter": "tag",
+    "cardSeq": null,
+    "values": [
+      {
+        "slug": "ai-context",
+        "name": "AIコンテキスト",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "topic",
+    "name": "話題",
+    "filter": "tag",
+    "cardSeq": 2,
+    "values": [
+      {
+        "slug": "ai-slop",
+        "name": "AI slop(AI臭さ)",
+        "heading": null,
+        "parent": null,
+        "aliases": [
+          "AI slop",
+          "AI臭さ"
+        ]
+      },
+      {
+        "slug": "automation",
+        "name": "自動化",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "team-ci",
+        "name": "チーム・CI",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "knowledge-management",
+        "name": "ナレッジ管理",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "context-engineering",
+        "name": "コンテキストエンジニアリング",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "systems-thinking",
+        "name": "システム思考",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "web-research",
+        "name": "Web調査",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "tool",
+    "name": "ツール",
+    "filter": "tag",
+    "cardSeq": 4,
+    "values": [
+      {
+        "slug": "playwright",
+        "name": "Playwright",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "axe-core",
+        "name": "axe-core",
+        "heading": null,
+        "parent": null,
+        "aliases": [
+          "axe"
+        ]
+      },
+      {
+        "slug": "pixelmatch",
+        "name": "pixelmatch",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "textlint",
+        "name": "textlint",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "hugo",
+        "name": "Hugo",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "git",
+        "name": "git",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "vitest",
+        "name": "Vitest",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "fast-check",
+        "name": "fast-check",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "jest",
+        "name": "Jest",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "bun",
+        "name": "Bun",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "claude-code",
+        "name": "Claude Code",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "github",
+        "name": "GitHub",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "supabase",
+        "name": "Supabase",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "muse",
+        "name": "Muse",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "type",
+    "name": "種類",
+    "filter": "tag",
+    "cardSeq": null,
+    "values": [
+      {
+        "slug": "article",
+        "name": "記事",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "slides",
+        "name": "スライド",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "repository",
+        "name": "リポジトリ",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "book",
+        "name": "書籍",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "video",
+        "name": "動画",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "web-tool",
+        "name": "ツール",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "template",
+        "name": "テンプレート",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "mechanism",
+    "name": "仕組み",
+    "filter": "tag",
+    "cardSeq": 3,
+    "values": [
+      {
+        "slug": "claude-md",
+        "name": "CLAUDE.md",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "rules",
+        "name": "Rules",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "skills",
+        "name": "Skills",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "hooks",
+        "name": "Hooks",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "agents",
+        "name": "Agents",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "workflow",
+        "name": "Workflow",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "mcp",
+        "name": "MCP",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "knowledge",
+    "name": "知識区分",
+    "filter": "tag",
+    "cardSeq": null,
+    "values": [
+      {
+        "slug": "lasting",
+        "name": "知識",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      },
+      {
+        "slug": "current",
+        "name": "情報",
+        "heading": null,
+        "parent": null,
+        "aliases": []
+      }
+    ]
+  }
+];
 
 const RESOURCES = [
   {
@@ -902,21 +638,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/sonicgarden/articles/claude-code-skill-building-tools",
     "description": "Claude Code でスキル（SKILL.md）を書くときに役立つ、3つの組み込みツールの使いどころを実例とともに紹介。スキル作成を効率化したい人向けの実践的なノウハウ記事。",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -927,24 +663,24 @@ const RESOURCES = [
     "url": "https://zenn.dev/dely_jp/articles/5bc3e9cf62d776",
     "description": "Claude Code が起こした失敗を、その場の注意で終わらせずチーム共有のルールへ反映し、再発を防ぐ運用の仕組みを解説した記事。",
     "memo": "",
-    "cats": [
-      "AI の決まり"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "AI の決まり"
+      ],
+      "topic": [
+        "チーム・CI"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Rules"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "rules"
-      ],
-      "topics": [
-        "team-ci"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -955,22 +691,22 @@ const RESOURCES = [
     "url": "https://zenn.dev/sonicgarden/articles/4af20794b8a0f7",
     "description": "git worktree で複数作業を並行させつつ、DB・ドメインは分離し Claude 設定は共通化する並列開発環境の構築手順。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
+    "terms": {
+      "cat": [
+        "環境"
       ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code",
+      "tool": [
+        "Claude Code",
         "git"
       ],
-      "mechanisms": [
-        "claude-md"
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "CLAUDE.md"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -981,22 +717,22 @@ const RESOURCES = [
     "url": "https://zenn.dev/sonicgarden/articles/claude-code-custom-rules-part3",
     "description": "独自コーディング規約への準拠を自動チェックし、Claude Code にチーム流のルールを守らせる仕組みの実装（後編）。",
     "memo": "",
-    "cats": [
-      "コード"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "コード"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Hooks",
+        "Rules"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "hooks",
-        "rules"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1007,21 +743,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/nexta_/articles/claude-code-quality-metrics",
     "description": "Claude Code を使ってコード品質を計測・可視化し、改善につなげる始め方を紹介した記事。",
     "memo": "",
-    "cats": [
-      "コード"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "コード"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "workflow"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1032,21 +768,21 @@ const RESOURCES = [
     "url": "https://qiita.com/nogataka/items/ea4e7d78651d6ed46796",
     "description": "Claude Code Skills を作る際に陥りがちなアンチパターンを、「なぜ Skills を使うのか」という前提から問い直して整理した設計上の注意点。",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1057,18 +793,18 @@ const RESOURCES = [
     "url": "https://zenn.dev/tokium_dev/articles/b0df516ba8750d",
     "description": "AI時代のE2Eテストについて、従来型の Playwright と新興の Vibium の特徴を比較し、使い分けの指針を示した記事。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト"
+      ],
+      "tool": [
+        "Playwright"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "playwright"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1079,21 +815,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/spacemarket/articles/6c4992227d0b0d",
     "description": "スペック文書を「読みたくなるHTML」へ変換する Claude Code スキルを自作した過程の紹介（スキル本文付き）。",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1104,21 +840,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/nana/articles/3fd7e9dffeb831",
     "description": "機能が多い Claude Agents について、まず押さえておくと便利になる要点を絞って解説した入門記事。",
     "memo": "",
-    "cats": [
-      "AI の決まり"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "AI の決まり"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Agents"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "agents"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1129,24 +865,24 @@ const RESOURCES = [
     "url": "https://zenn.dev/sonicgarden/articles/claude-code-self-improving-loop",
     "description": "Claude Code のスキルが毎日自動で改善されていく仕組みを構築した事例の解説。",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1157,21 +893,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/erukiti/articles/2512-full-ai-cofing",
     "description": "AI を全面的に活用した「フルAIコーディング」の実践的な進め方をまとめた記事。",
     "memo": "",
-    "cats": [
-      "作業の管理"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "作業の管理"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "workflow"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1182,18 +918,18 @@ const RESOURCES = [
     "url": "https://zenn.dev/masayan1126/articles/agentic-engineering-8-levels",
     "description": "AI開発の成熟度を Agentic Engineering の8レベルで捉え、チームが今どの段階にいるかを測るための枠組みを示した記事。",
     "memo": "",
-    "cats": [
-      "AI の決まり"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "AI の決まり"
+      ],
+      "topic": [
+        "チーム・CI"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "team-ci"
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1204,15 +940,15 @@ const RESOURCES = [
     "url": "https://magicpod.com/blog/e2e-test-coverage/",
     "description": "E2Eテストのカバレッジをどう定義するか、「全量」をチームの合意で決めるための考え方を整理した記事。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "テスト"
       ],
-      "resourceTypes": [
-        "article"
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1223,25 +959,25 @@ const RESOURCES = [
     "url": "https://qiita.com/nogataka/items/ceae4e70fc4cca2e2c9e",
     "description": "Claude Code で PR レビューを自動化し、「AIレビューだけでマージ」を実現するまでの設計と実装を解説。",
     "memo": "",
-    "cats": [
-      "レビュー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "レビュー"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code",
+        "GitHub"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code",
-        "github"
-      ],
-      "mechanisms": [
-        "workflow"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1252,22 +988,22 @@ const RESOURCES = [
     "url": "https://zenn.dev/kauche/articles/e051583461c181",
     "description": "AIレビューを活用して全PRの83%を自動マージできるようにした取り組みの紹介。",
     "memo": "",
-    "cats": [
-      "レビュー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "レビュー"
+      ],
+      "topic": [
+        "チーム・CI"
+      ],
+      "tool": [
+        "Claude Code",
+        "GitHub"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code",
-        "github"
-      ],
-      "topics": [
-        "team-ci"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1278,22 +1014,22 @@ const RESOURCES = [
     "url": "https://tech.kickflow.co.jp/entry/2026/04/03/113600",
     "description": "深夜に失敗したE2Eテストを Claude Code が自動修正し、PR まで作る仕組みの構築事例。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code",
+        "GitHub"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code",
-        "github"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1304,21 +1040,21 @@ const RESOURCES = [
     "url": "https://tech.kickflow.co.jp/entry/2026/03/13/080220",
     "description": "Playwright の CI 実行時間を80分から35分へ短縮した、実行時間ベースのバランスドシャーディング自作の解説。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト"
+      ],
+      "topic": [
+        "チーム・CI"
+      ],
+      "tool": [
+        "Playwright"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "playwright"
-      ],
-      "topics": [
-        "team-ci"
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1329,21 +1065,21 @@ const RESOURCES = [
     "url": "https://www.playpark.co.jp/blog/multi-agent-skills-sharing",
     "description": "複数のAIコーディングツール間でスキルをsymlinkで一元管理し、保守コストを減らす手法を解説。Nix/home-managerによる配布自動化まで踏み込んでいる。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1354,22 +1090,22 @@ const RESOURCES = [
     "url": "https://blog.shibayu36.org/entry/2025/12/17/173000",
     "description": "インラインコメントの行ズレ・既存コメント取得・返信の3課題をSkills化で解決。diff取得時に行番号を明示表示することで正確な行指定を実現している。",
     "memo": "PRレビューのインラインコメントを正しい行へ付けるには、diff取得時に行番号を明示表示する手法が鍵",
-    "cats": [
-      "レビュー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "レビュー"
+      ],
+      "tool": [
+        "Claude Code",
+        "GitHub"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code",
-        "github"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1380,18 +1116,18 @@ const RESOURCES = [
     "url": "https://nyosegawa.com/posts/claude-code-statusline-rate-limits/",
     "description": "rate_limitsフィールドを使い、コンテキスト使用率と5時間・7日間の消費量をステータスバーに表示するPythonスクリプト5パターンを紹介。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1402,15 +1138,15 @@ const RESOURCES = [
     "url": "https://github.com/google-labs-code/design.md",
     "description": "AIエージェントにデザインシステムを伝えるための構造化フォーマット仕様",
     "memo": "",
-    "cats": [
-      "UI"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "UI"
       ],
-      "resourceTypes": [
-        "repository"
+      "type": [
+        "リポジトリ"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1421,21 +1157,21 @@ const RESOURCES = [
     "url": "https://github.com/textlint-ja/textlint-rule-preset-ja-technical-writing",
     "description": "日本語技術文書向けのtextlintルールプリセット",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "文書"
       ],
-      "resourceTypes": [
-        "repository"
+      "topic": [
+        "AI slop(AI臭さ)"
       ],
-      "tools": [
+      "tool": [
         "textlint"
       ],
-      "topics": [
-        "ai-slop"
+      "type": [
+        "リポジトリ"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1446,21 +1182,21 @@ const RESOURCES = [
     "url": "https://github.com/textlint-ja/textlint-rule-preset-ai-writing",
     "description": "AI特有の文体パターンを検出し自然な日本語表現を促すtextlintプリセット",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "文書"
       ],
-      "resourceTypes": [
-        "repository"
+      "topic": [
+        "AI slop(AI臭さ)"
       ],
-      "tools": [
+      "tool": [
         "textlint"
       ],
-      "topics": [
-        "ai-slop"
+      "type": [
+        "リポジトリ"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1471,22 +1207,22 @@ const RESOURCES = [
     "url": "https://github.com/supabase/agent-skills",
     "description": "AIエージェントがSupabaseを操作するためのスキル集",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "tool": [
+        "Supabase"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills",
+        "Agents"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "supabase"
-      ],
-      "mechanisms": [
-        "skills",
-        "agents"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1497,15 +1233,15 @@ const RESOURCES = [
     "url": "https://github.com/kzhrknt/awesome-design-md-jp",
     "description": "日本語UIをAIエージェントに正しく作らせるためのDESIGN.md集",
     "memo": "",
-    "cats": [
-      "UI"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
+    "terms": {
+      "cat": [
+        "UI"
       ],
-      "resourceTypes": [
-        "repository"
+      "type": [
+        "リポジトリ"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1516,21 +1252,21 @@ const RESOURCES = [
     "url": "https://github.com/mizchi/skills",
     "description": "mizchiによるAIエージェント向けスキル集（APM配信）",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1541,15 +1277,15 @@ const RESOURCES = [
     "url": "https://fonts.google.com/icons",
     "description": "",
     "memo": "Googleが提供するマテリアルデザインのアイコンフォントライブラリ。SVG・PNG・フォント形式でダウンロードでき、Webアプリや資料のアイコン選定に使える。",
-    "cats": [
-      "UI"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "UI"
       ],
-      "resourceTypes": [
-        "web-tool"
+      "type": [
+        "ツール"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1560,18 +1296,18 @@ const RESOURCES = [
     "url": "https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d",
     "description": "日本語で技術書の章・記事・解説文を書くときの文章規範。整形・段落構成・論証の厳密さ・冗長の排除を定める。",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "ai-slop"
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1582,21 +1318,21 @@ const RESOURCES = [
     "url": "https://qiita.com/Syoitu/items/97ed37e7ba9c38dc75d8",
     "description": "Claude Code のループエンジニアリングを入門から実践まで体系的に解説した記事。",
     "memo": "",
-    "cats": [
-      "作業の管理"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "作業の管理"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "workflow"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1607,21 +1343,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/acrosstudioblog/articles/38509c0473683a",
     "description": "プロンプト単発実行から「Loop Engineering」へのパラダイム転換を論じた記事。",
     "memo": "",
-    "cats": [
-      "作業の管理"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "作業の管理"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "workflow"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1632,15 +1368,15 @@ const RESOURCES = [
     "url": "https://interviewcat.dev/p/systemdesign-interviewcat",
     "description": "システム設計の面接対策教材。通信プロトコル・スケーラビリティ・キャッシュなどの基礎から、Twitter・Dropbox などの実例設計までを扱う大規模教材。",
     "memo": "",
-    "cats": [
-      "仕様"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "仕様"
       ],
-      "resourceTypes": [
-        "article"
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1651,18 +1387,18 @@ const RESOURCES = [
     "url": "https://syu-m-5151.hatenablog.com/entry/2025/10/01/203633",
     "description": "個別最適ではなく全体の相互作用を捉えるシステム思考の解説。氷山モデルやAI時代の非対称性（生産速度と理解速度の乖離など）を扱う。",
     "memo": "",
-    "cats": [
-      "仕様"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "仕様"
+      ],
+      "topic": [
+        "システム思考"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "systems-thinking"
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1673,15 +1409,15 @@ const RESOURCES = [
     "url": "https://levtech.jp/media/article/column/detail_818/",
     "description": "レビュー初心者向けにコードレビューの目的（可読性・保守性・堅牢性の担保）と、PR規模確認から承認までの進め方を解説。",
     "memo": "",
-    "cats": [
-      "レビュー"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "レビュー"
       ],
-      "resourceTypes": [
-        "article"
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1692,17 +1428,16 @@ const RESOURCES = [
     "url": "https://zenn.dev/kakenami/articles/yadorigi-release",
     "description": "X（旧Twitter）のブックマーク・いいねをローカルで整理するOSSツールの紹介。4段階のAIパイプラインで自動タグ付け・分類し、暗号化SQLiteに保存する。",
     "memo": "",
-    "cats": [],
-    "tags": {
+    "terms": {
+      "topic": [
+        "ナレッジ管理",
+        "自動化"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "knowledge-management",
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1713,15 +1448,15 @@ const RESOURCES = [
     "url": "https://zenn.dev/nuits_jp/articles/2026-03-19-genai-documentation-foundation",
     "description": "7年間の運用経験に基づくドキュメント基盤構築論。MkDocsとAzure Blob Storageを用い、作成・版管理・配布の持続可能な仕組みを解説する。",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
+    "terms": {
+      "cat": [
+        "文書"
       ],
-      "resourceTypes": [
-        "article"
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1732,22 +1467,22 @@ const RESOURCES = [
     "url": "https://tech.newmo.me/entry/playwright-ci-optimization",
     "description": "公式Docker Image採用で環境起因の不安定さを解消し、projects機能とシャーディングでCI時間を平均18%（小規模PRで42%）削減した事例。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト"
+      ],
+      "topic": [
+        "チーム・CI",
+        "自動化"
+      ],
+      "tool": [
+        "Playwright"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "playwright"
-      ],
-      "topics": [
-        "team-ci",
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1758,18 +1493,18 @@ const RESOURCES = [
     "url": "https://note.com/on_consul/n/nc2e8299f08e6",
     "description": "Googleの画像生成AI「Nano Banana Pro」に手書きの指示（赤ペンの丸・矢印）を渡すだけできれいなマニュアル図版を自動生成する活用法の紹介。",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1780,23 +1515,23 @@ const RESOURCES = [
     "url": "https://zenn.dev/lincwell_inc/articles/e8e288ee35f5b4",
     "description": "QAチーム一元管理だったE2Eテスト運用を各開発チームに分散し、AIによる失敗分析・自動再実行・修正PR生成を導入した事例。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト"
+      ],
+      "topic": [
+        "チーム・CI",
+        "自動化"
+      ],
+      "tool": [
+        "Playwright",
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "playwright",
-        "claude-code"
-      ],
-      "topics": [
-        "team-ci",
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1807,18 +1542,18 @@ const RESOURCES = [
     "url": "https://zenn.dev/knowledgework/articles/learning-context-engineering",
     "description": "AIの不適切な動作の主因を情報設計の問題と捉え、情報を整理・最適化して渡す「コンテキストエンジニアリング」の考え方を物流に例えて解説。",
     "memo": "",
-    "cats": [
-      "AI の決まり"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "AI の決まり"
+      ],
+      "topic": [
+        "コンテキストエンジニアリング"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "context-engineering"
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1829,25 +1564,25 @@ const RESOURCES = [
     "url": "https://zenn.dev/arm_techblog/articles/7712cde19988c8",
     "description": "Planモードをデフォルトにした計画立て→実装→自動品質ゲート→動作確認のフローと、Stop Hookによる5フェーズ自動実行の仕組みを解説。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Hooks",
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "hooks",
-        "workflow"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1858,24 +1593,24 @@ const RESOURCES = [
     "url": "https://zenn.dev/manalink_dev/articles/coding-agent-with-syntax-tree-analyze",
     "description": "構文木解析でコードの問題を検出し、明確なNGはCIで自動検出、見直し推奨パターンはStop HookでClaude Code自身に自己修正させる二段構えの仕組み。",
     "memo": "",
-    "cats": [
-      "コード"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "コード"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Hooks"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "hooks"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1886,21 +1621,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/nexta_/articles/be13a2395a5d2a",
     "description": "7種のQAペルソナ（新人・ベテラン・悪意ある操作者など）をClaude Codeのカスタムスキルとして実装し、テストケース設計の観点漏れを補完した事例。",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1911,19 +1646,19 @@ const RESOURCES = [
     "url": "https://zenn.dev/tsubotax/articles/7f0d3693f70e2f",
     "description": "AI向けデザインシステム「melta UI」を単一ファイルから3層構造（設計原則・JSON仕様・自動検証）へ移行し、長期運用でも品質を維持する実装パターンを解説。",
     "memo": "",
-    "cats": [
-      "UI",
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "UI",
+        "文書"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1934,16 +1669,16 @@ const RESOURCES = [
     "url": "https://zenn.dev/rapls/articles/89024b21049899",
     "description": "AIチャットボットプラグインのセキュリティレビューで35件のバグを発見した記録。入力側対策に偏り、出力側（モデル出力を無検証でHTML描画）の脅威を見逃していた点を指摘。",
     "memo": "",
-    "cats": [
-      "コード",
-      "レビュー"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "コード",
+        "レビュー"
       ],
-      "resourceTypes": [
-        "article"
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -1954,22 +1689,22 @@ const RESOURCES = [
     "url": "https://www.aihero.dev/5-agent-skills-i-use-every-day",
     "description": "Claude Codeの品質を上げるため著者が日常使う5つのワークフロー（アイデア掘り下げ・要件書作成・タスク分割・TDD・アーキテクチャ改善）を紹介。",
     "memo": "",
-    "cats": [
-      "テスト",
-      "コード"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "テスト",
+        "コード"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -1980,21 +1715,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/hataluck/articles/0752919b305a9f",
     "description": "YAMLとHTMLで「意味（core.yaml）」と「見せ方（view.yaml）」を分離し、AI生成物の理解負荷を下げるClaude Codeスキルを作成した記事。",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2005,18 +1740,18 @@ const RESOURCES = [
     "url": "https://zenn.dev/mayuyu/articles/8cc4c5f35b41d9",
     "description": "Macで環境変数CLAUDE_CONFIG_DIRとシェルエイリアスを使い、同一PC上で複数のClaudeアカウントを切り替える設定方法を解説。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2027,18 +1762,18 @@ const RESOURCES = [
     "url": "https://zenn.dev/knowledgesense/articles/14a874a9f423bb",
     "description": "Google Cloud提案の「Open Knowledge Format」を解説。Markdown冒頭にYAMLメタデータを付与し、AIが検索・活用しやすい社内知見管理フォーマットを提案する内容。",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "ナレッジ管理"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "knowledge-management"
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -2049,22 +1784,22 @@ const RESOURCES = [
     "url": "https://note.com/kayo_design/n/nb1cbcbd498c0",
     "description": "デザイナーがFigmaとコードの乖離・AIへの文脈伝達課題を解決するため、DESIGN.md/CLAUDE.md整備からGitHub公開まで5フェーズでドキュメント化した実践記。",
     "memo": "",
-    "cats": [
-      "UI",
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "UI",
+        "文書"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "CLAUDE.md"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "claude-md"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2075,24 +1810,24 @@ const RESOURCES = [
     "url": "https://qiita.com/inukai-masanori/items/80c62c9ecc5bca538a35",
     "description": "Discord Botを作成し、mcp-discordライブラリを用いてClaude CodeからDiscordのメッセージを取得できるようMCP連携する手順を解説。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "MCP"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "mcp"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2103,21 +1838,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/piguolabo/articles/99b5b30a028f80",
     "description": "WBS運用の重い更新負担を、単一HTMLで動く自動計算ツール「single-file-wbs」で解消し、Claude CodeなどのAIに依存関係組み替えを委ねる構想を紹介。",
     "memo": "",
-    "cats": [
-      "作業の管理"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "作業の管理"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2128,21 +1863,21 @@ const RESOURCES = [
     "url": "https://qiita.com/kai_kou/items/2e425056e9886d76d679",
     "description": "Anthropicが追加した「Auto Mode」を解説。AIクラシファイアがツール呼び出しの安全性を自動判定し、承認ダイアログの頻度とセキュリティのバランスを取る仕組みを紹介。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "topics": [
-        "automation"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2153,23 +1888,23 @@ const RESOURCES = [
     "url": "https://qiita.com/kirozero/items/aec53be56a5427475969",
     "description": "Claude CodeとOpenAI Codexを同一プロジェクトで併用する際、AGENTS.mdや共有スキル置き場を使い「共通正本＋薄いアダプタ」でルール・スキル・hooksを重複なく管理する方法を解説。",
     "memo": "",
-    "cats": [
-      "環境"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "環境"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Rules",
+        "Skills",
+        "Hooks"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "rules",
-        "skills",
-        "hooks"
+        "情報"
       ]
     },
     "date": "2026-07-17",
@@ -2180,15 +1915,15 @@ const RESOURCES = [
     "url": "https://note.com/uchita_success/n/n030ad63765d3",
     "description": "経産省委託のデロイト報告書351ページを分析し、使われるスライドパターンが7種類に限定されることを発見。各型の使い方とAI再現用プロンプトも紹介。",
     "memo": "",
-    "cats": [
-      "UI"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
+    "terms": {
+      "cat": [
+        "UI"
       ],
-      "resourceTypes": [
-        "article"
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-07-17",
@@ -2199,27 +1934,27 @@ const RESOURCES = [
     "url": "https://github.com/chaenmasahiro0425/claude-session-triage",
     "description": "Claudeデスクトップアプリのセッションを15分おきに見回り、名前の先頭の絵文字で「誰の番か」を表すスキル",
     "memo": "",
-    "cats": [
-      "作業の管理"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "automation"
+    "terms": {
+      "cat": [
+        "作業の管理"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "topic": [
+        "自動化"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-12-15",
@@ -2230,18 +1965,18 @@ const RESOURCES = [
     "url": "https://github.com/e2e-inc/e2e",
     "description": "Web・モバイルアプリ向けのE2Eテストフレームワーク。自然言語で目標を書くとエージェントがアプリを操作して達成を目指す",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
+    "terms": {
+      "cat": [
+        "テスト"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-12-15",
@@ -2252,21 +1987,21 @@ const RESOURCES = [
     "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
     "description": "cursor/plugins の pstack にあるスキル poteto-mode。SKILL.md・worker.md・playbooks などを収録（本文は未確認）",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "mechanisms": [
-        "skills"
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-12-15",
@@ -2277,18 +2012,18 @@ const RESOURCES = [
     "url": "https://github.com/aws-samples/sample-reverse-spec-flow",
     "description": "既存のソースコードをAIエージェントが参照しやすい仕様書へ変換するワークフロー。各記述に根拠のコード位置を示し、別の検証エージェントが確認する",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Workflow"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "mechanisms": [
-        "workflow"
+        "情報"
       ]
     },
     "date": "2026-12-15",
@@ -2299,18 +2034,18 @@ const RESOURCES = [
     "url": "https://github.com/u-ichi/agent-plugins",
     "description": "Claude Code と Agent Plugins の両形式で提供される、AIエージェント向けプラグイン集",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
+        "情報"
       ]
     },
     "date": "2026-12-15",
@@ -2321,21 +2056,21 @@ const RESOURCES = [
     "url": "https://github.com/coji/natural-japanese",
     "description": "AIが書いた仕事の日本語を読みやすく自然に直す Agent Skill。議事録・レポート・技術記事・PR説明文の作成にも使える",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2026-12-15",
@@ -2346,27 +2081,27 @@ const RESOURCES = [
     "url": "https://developers.freee.co.jp/entry/freee-qa-advent-calendar2026-day9",
     "description": "製品マニュアルを書くときの注意点をAIに教え、CLAUDE.md のルールにした事例。使っている日本語の文章ルールと、その解説を載せている",
     "memo": "ドキュメント規約として取り込み済み",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "claude-md"
-      ],
-      "topics": [
-        "ai-slop"
+    "terms": {
+      "cat": [
+        "文書"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "CLAUDE.md"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-12-16",
@@ -2377,18 +2112,18 @@ const RESOURCES = [
     "url": "https://www.ipa.go.jp/digital/kaihatsu/rqr7mi000000f5up-att/req-mgmt-hb.pdf",
     "description": "IPA のハンドブック（PDF）。AI 時代の要求管理（要求定義を含む）の考え方、手順、成果物、注意点を整理している",
     "memo": "AI駆動開発での要件定義のコンテキスト",
-    "cats": [
-      "仕様"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "仕様"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-12-16",
@@ -2399,18 +2134,18 @@ const RESOURCES = [
     "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/",
     "description": "フューチャー株式会社の有志が公開している、バッチ処理の設計ガイドライン。バッチ処理の定義、ジョブとワークフローの用語、設計の考慮点を整理している",
     "memo": "",
-    "cats": [
-      "仕様"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "仕様"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-12-17",
@@ -2421,18 +2156,18 @@ const RESOURCES = [
     "url": "https://www.rdra.jp/article1",
     "description": "RDRA（要件定義の手法）の紹介ページ。要件定義を 4 つの視点（レイヤー）と、その上のダイアグラム（要求モデル、業務フロー、情報モデル、状態モデルなど）で組み立てる考え方を載せている",
     "memo": "要件定義で、形式テストとおなじ手法が使える",
-    "cats": [
-      "仕様"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "仕様"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-12-17",
@@ -2443,19 +2178,19 @@ const RESOURCES = [
     "url": "https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79",
     "description": "デジタル庁が、AI駆動開発実践ガイドブック（DS-930）を公表した発表ページ。4 つの基本方針、AIへの入力の可否、発注者と受託者の役割分担、工程別のプロンプト例とチェックリストなどを載せている",
     "memo": "",
-    "cats": [
-      "テスト",
-      "コード"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "テスト",
+        "コード"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-12-17",
@@ -2466,24 +2201,24 @@ const RESOURCES = [
     "url": "https://github.com/nanaism/yomiyasu",
     "description": "AIが生成した日本語の不自然な比喩、曖昧な主述関係、不要な装飾を直し、読みやすい文章に整える Agent Skill。技術記事、設計書、PR説明文などの実務的な文章が対象",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2026-12-17",
@@ -2494,25 +2229,25 @@ const RESOURCES = [
     "url": "https://zenn.dev/mrmtsntr/articles/artgraph-spec-code-drift",
     "description": "仕様、ドキュメント、コード、テストの乖離を検出する CLI ツール artgraph の紹介記事。要求 ID で 4 層を結び、本文のハッシュで管理して、LLM を使わずに毎回同じ結果で検出する。Claude Code の Stop Hook からの実行例を含む",
     "memo": "",
-    "cats": [
-      "仕様",
-      "コード"
-    ],
-    "tags": {
-      "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "hooks"
+    "terms": {
+      "cat": [
+        "仕様",
+        "コード"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Hooks"
+      ],
+      "knowledge": [
+        "情報"
       ]
     },
     "date": "2026-12-19",
@@ -2523,19 +2258,19 @@ const RESOURCES = [
     "url": "https://note.com/kgsi/n/n39ef074ef515",
     "description": "AI の出力品質を保つ仕組み「デザインハーネス」を、制約、コンテキスト、検証、フィードバックの 4 層で定義し、現場の手法を 7 つの設計パターンに整理した記事。静的検査、ドキュメント駆動、自動レビュー循環などを扱う",
     "memo": "",
-    "cats": [
-      "UI",
-      "コード"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "UI",
+        "コード"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "mechanisms": [
-        "skills"
+        "情報"
       ]
     },
     "date": "2026-12-20",
@@ -2546,25 +2281,25 @@ const RESOURCES = [
     "url": "https://dev.classmethod.jp/articles/why-shared-ai-skills-go-unused/",
     "description": "共有した AI スキルが使われない理由を、使う側と作る側の両面から整理した記事。業務を 4 象限に分け、定型業務は手順書と AI 向け指示、高度なスキルは個人用に育てる方針を述べる",
     "memo": "",
-    "cats": [
-      "スキルファクトリー"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "スキルファクトリー"
+      ],
+      "topic": [
+        "チーム・CI",
+        "ナレッジ管理"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "team-ci",
-        "knowledge-management"
+        "情報"
       ]
     },
     "date": "2026-12-20",
@@ -2575,21 +2310,21 @@ const RESOURCES = [
     "url": "https://zenn.dev/microsoft/articles/explain-before-shorten",
     "description": "AI が書く、否定から入る説明文を、伝えたいことを組み立て直してから短くするスキル explain-before-shorten の紹介記事。.NET 10 の紹介記事への適用の前後と SKILL.md の全文を載せる",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "type": [
+        "記事"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2026-12-20",
@@ -2600,23 +2335,22 @@ const RESOURCES = [
     "url": "https://github.com/Jonnyhlkw/muse-xkit",
     "description": "X（旧 Twitter）の投稿、コメント、タイムライン、検索結果を、API キーやログインなしで AI エージェントが読めるようにするスキルパック。MCP サーバと CLI も持つ。読み取り専用",
     "memo": "",
-    "cats": [],
-    "tags": {
+    "terms": {
+      "topic": [
+        "Web調査"
+      ],
+      "tool": [
+        "Muse"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills",
+        "MCP"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "muse"
-      ],
-      "mechanisms": [
-        "skills",
-        "mcp"
-      ],
-      "topics": [
-        "web-research"
+        "情報"
       ]
     },
     "date": "2026-12-20",
@@ -2627,19 +2361,19 @@ const RESOURCES = [
     "url": "https://shinkufencer.hateblo.jp/entry/2026/12/22/000000",
     "description": "Rails を例に、DB で自動採番された ID を業務ロジックに埋め込むと起きる問題と、対象になる理由をデータや既存の情報で表す方法を述べた記事",
     "memo": "DB がたまたま振った番号に、意味を持たせてコードに書かない。番号は環境や登録の順で変わり「12 だから表示する」は別の環境で壊れるので、「プレミアム契約だから表示する」のように理由そのものをデータにする",
-    "cats": [
-      "仕様",
-      "コード"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "仕様",
+        "コード"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-12-24",
@@ -2650,18 +2384,18 @@ const RESOURCES = [
     "url": "https://note.com/okamotomai/n/n6bba0b892778",
     "description": "進む・開く・検索・エラー・お気に入りなど、操作や意味が自然に伝わるUIのアイコンや形の定番を28個まとめた記事",
     "memo": "",
-    "cats": [
-      "UI"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "UI"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2026-12-26",
@@ -2672,21 +2406,21 @@ const RESOURCES = [
     "url": "https://github.com/enunun/system-development-skills/tree/main/skills/documentation-guidelines",
     "description": "作業の会話を知らない読み手に向けて成果物を書くための Agent Skill。会話の経緯を残さない、否定や対比を使わず直接述べる、表記と語り口をそろえる、などの指針を定める",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "知識"
       ]
     },
     "date": "2027-01-01",
@@ -2697,24 +2431,24 @@ const RESOURCES = [
     "url": "https://github.com/minorun365/unslop-ai-text",
     "description": "AI が書いた日本語の不自然な言い回しを直す Agent Skill。ブラウザで開いた Gemini に書き換え案を出してもらい、良い言い回しだけを取り込む",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2725,24 +2459,24 @@ const RESOURCES = [
     "url": "https://github.com/iKora128/stop-ai-slop-jp",
     "description": "日本語の文章から AI 臭を取り除く Claude Skill。立場、主体、構造、語彙、記号の順に直し、5 軸で採点する。hardikpandya/stop-slop の日本語版",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2753,26 +2487,26 @@ const RESOURCES = [
     "url": "https://github.com/AnIT012/nihongo",
     "description": "AI が書く日本語の過剰な敬語、直訳の言葉、意味のズレを減らすスキル。編集前後の数値や必須度のズレを LLM なしで検出する CLI、Hook、MCP も持つ",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills",
+        "Hooks",
+        "MCP"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills",
-        "hooks",
-        "mcp"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2783,24 +2517,24 @@ const RESOURCES = [
     "url": "https://github.com/Nanako0129/sepia",
     "description": "AI らしさを消すための Agent Skill。小説は語彙より先に物語の構造を直し、リリースノート、PR の返信、ポストモーテム、技術記事などは媒体ごとの規則で直す",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2811,24 +2545,24 @@ const RESOURCES = [
     "url": "https://github.com/MaryCache/tsuzuri",
     "description": "AI エージェントに日本語を書かせるためのスキルと閲覧アプリ。文ごとの執筆意図と文機能を確認し、コメントで修正を依頼できる",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2839,18 +2573,18 @@ const RESOURCES = [
     "url": "https://qiita.com/piijey/items/5e60a15028b305d2f285",
     "description": "記事 28 件、X の投稿 6 件、推敲スキル 8 件から「AIくさい」と指摘される表現を集め、記号、単語、文、文章などの単位で整理した記事",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2861,24 +2595,24 @@ const RESOURCES = [
     "url": "https://github.com/kenichiota0711/plain-sheet",
     "description": "プロジェクトや仕組みを 1 枚の HTML シートにまとめる Claude の skill。図解、表、グラフ、カードを薄いグレーと細い罫線のスタイルで組む",
     "memo": "",
-    "cats": [
-      "UI"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "UI"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2889,24 +2623,24 @@ const RESOURCES = [
     "url": "https://github.com/MaryCache/seihon",
     "description": "開発の工程ドキュメントを適切な粒度と統一した用語で作る標準ライブラリと Agent Skill。工程をはみ出した記述や用語の言い換えを検出する",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "tool": [
+        "Claude Code"
+      ],
+      "type": [
+        "リポジトリ"
+      ],
+      "mechanism": [
+        "Skills"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "repository"
-      ],
-      "tools": [
-        "claude-code"
-      ],
-      "mechanisms": [
-        "skills"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2917,18 +2651,18 @@ const RESOURCES = [
     "url": "https://imoz.jp/scraps/202610_humanizer.html",
     "description": "サイトの推敲に使う日英のルール(humanizer.ja.txt と humanizer.en.txt)とプロンプトを紹介する記事。日英 3 例ずつの修正前後を比べる",
     "memo": "",
-    "cats": [
-      "文書"
-    ],
-    "tags": {
+    "terms": {
+      "cat": [
+        "文書"
+      ],
+      "topic": [
+        "AI slop(AI臭さ)"
+      ],
+      "type": [
+        "記事"
+      ],
       "knowledge": [
-        "current"
-      ],
-      "resourceTypes": [
-        "article"
-      ],
-      "topics": [
-        "ai-slop"
+        "情報"
       ]
     },
     "date": "2027-01-01",
@@ -2939,18 +2673,18 @@ const RESOURCES = [
     "url": "https://blog.kuniwak.com/entry/e2ebok",
     "description": "E2Eテストの定義、検知できる欠陥、数理的な制約、分類体系、自動化の実装パターンを体系化した記事。単体テストや形式手法との役割分担も述べる",
     "memo": "",
-    "cats": [
-      "テスト"
-    ],
-    "tags": {
-      "knowledge": [
-        "lasting"
-      ],
-      "resourceTypes": [
-        "article"
+    "terms": {
+      "cat": [
+        "テスト"
       ],
       "handling": [
-        "ai-context"
+        "AIコンテキスト"
+      ],
+      "type": [
+        "記事"
+      ],
+      "knowledge": [
+        "知識"
       ]
     },
     "date": "2027-01-01",
@@ -2962,23 +2696,28 @@ const RESOURCES = [
 const PAGE_SIZE = 30;
 const FRESHNESS_THRESHOLD_MS = 90 * 24 * 60 * 60 * 1000;
 
-// 登録日の新しい順。同じ日は蓄積簿の下の行を先にする。
+// 登録日の新しい順。同じ日はあとに登録した資料を先にする。
 const SORTED = RESOURCES.slice().reverse().sort((a, b) => b.date.localeCompare(a.date));
 
-const idsOf = (r, group) => r.tags[group.key] || [];
+// カテゴリーとタグのグループは、data/links.sql の行から作る。行が増えても、この画面は直さない。
+const VALUES = new Map(AXES.map(a => [a.id, new Map(a.values.map(v => [v.name, v]))]));
+
+// 値と、その親の slug をすべて返す。親で絞ると、子の値を持つ資料も出る。
+function withParents(axisId, name) {
+  const out = [];
+  for (let v = VALUES.get(axisId).get(name); v; v = VALUES.get(axisId).get(v.parent)) out.push(v.slug);
+  return out;
+}
+const HITS = new Map(RESOURCES.map(r => [r, Object.fromEntries(AXES.map(a => [a.id, new Set((r.terms[a.id] || []).flatMap(n => withParents(a.id, n)))]))]));
+const has = (r, axisId, slug) => HITS.get(r)[axisId].has(slug);
+
 // 付いている資料があるカテゴリーとタグだけを画面に出す
-const CATEGORIES = VOCAB.categories.filter(c => RESOURCES.some(r => r.cats.includes(c.name)));
-const GROUPS = VOCAB.groups
-  .map(g => ({ ...g, all: g.terms, terms: g.terms.filter(t => RESOURCES.some(r => idsOf(r, g).includes(t.id))) }))
-  .filter(g => g.terms.length);
+const FILTERS = AXES.filter(a => a.filter).map(a => ({ ...a, values: a.values.filter(v => RESOURCES.some(r => has(r, a.id, v.slug))) })).filter(a => a.values.length);
+const LIST = FILTERS.find(a => a.filter === 'list');
+const GROUPS = FILTERS.filter(a => a.filter === 'tag');
+const CARD_AXES = AXES.filter(a => a.cardSeq !== null).sort((a, b) => a.cardSeq - b.cardSeq);
 
-// 前の版の URL の読み替え。theme の値は、カテゴリーか、話題か、扱いに分かれた
-const OLD_CATEGORY = {
-  'テスト': 'テスト', 'デザイン': 'UI', 'コード品質': 'コード', 'PRレビュー': 'レビュー', 'ドキュメント改善': '文書',
-  '開発環境': '環境', 'システム設計': '仕様', 'プロジェクト管理': '作業の管理',
-};
-
-// cat はカテゴリーの名前。tags は、グループの key ごとの、語の id の配列
+// cat はカテゴリーの slug。tags は、グループの id ごとの、値の slug の配列
 const emptyState = () => ({ cat: null, tags: {}, keyword: '', visibleCount: PAGE_SIZE });
 let state = emptyState();
 let searchDebounceTimer = null;
@@ -2991,13 +2730,13 @@ function normalize(s) {
 }
 
 function tagNames(r) {
-  return GROUPS.flatMap(g => g.terms.filter(t => idsOf(r, g).includes(t.id)).flatMap(t => [t.name, ...(t.aliases || [])]));
+  return FILTERS.flatMap(a => a.values.filter(v => has(r, a.id, v.slug)).flatMap(v => [v.name, ...v.aliases]));
 }
 
 function matchesKeyword(r, keyword) {
   const words = normalize(keyword).split(/\s+/).filter(Boolean);
   if (!words.length) return true;
-  const text = normalize([r.title, r.description, r.memo, r.url, ...r.cats, ...tagNames(r)].join(' '));
+  const text = normalize([r.title, r.description, r.memo, r.url, ...tagNames(r)].join(' '));
   return words.every(w => text.includes(w));
 }
 
@@ -3005,8 +2744,8 @@ function matchesKeyword(r, keyword) {
 // override に渡した条件だけ、差し替えて判定する（件数の表示に使う）。
 function matches(r, override = {}) {
   const s = { ...state, ...override };
-  return (!s.cat || r.cats.includes(s.cat))
-    && GROUPS.every(g => !s.tags[g.key]?.length || s.tags[g.key].some(id => idsOf(r, g).includes(id)))
+  return (!s.cat || has(r, LIST.id, s.cat))
+    && GROUPS.every(g => !s.tags[g.id]?.length || s.tags[g.id].some(slug => has(r, g.id, slug)))
     && matchesKeyword(r, s.keyword);
 }
 
@@ -3025,66 +2764,68 @@ function make(tag, className, text) {
   return el;
 }
 
-function selectCategory(name) { state.cat = name || null; commit(); }
+function selectCategory(slug) { state.cat = slug || null; commit(); }
 
-function categoryButton(name) {
-  const active = state.cat === name;
-  const count = countWith({ cat: name });
+function categoryButton(value) {
+  const slug = value ? value.slug : null;
+  const active = state.cat === slug;
+  const count = countWith({ cat: slug });
   const btn = make('button', `${active ? 'active' : ''}${count ? '' : ' zero'}`);
   btn.type = 'button';
-  btn.dataset.focus = `cat:${name || ''}`;
+  btn.dataset.focus = `cat:${slug || ''}`;
   btn.setAttribute('aria-pressed', String(active));
-  btn.append(make('span', '', name || 'すべて'), make('span', 'n', count));
-  btn.addEventListener('click', () => selectCategory(name));
+  btn.append(make('span', '', value ? value.name : 'すべて'), make('span', 'n', count));
+  btn.addEventListener('click', () => selectCategory(slug));
   return btn;
 }
 
 function renderCategories() {
-  const sections = [...new Set(CATEGORIES.map(c => c.group))].map(title => ({ title, names: CATEGORIES.filter(c => c.group === title).map(c => c.name) }));
-  $('rail').replaceChildren(categoryButton(null), ...sections.flatMap(s => [make('h2', '', s.title), ...s.names.map(categoryButton)]));
-  const option = (label, value) => new Option(`${label}（${countWith({ cat: value || null })}）`, value, false, (state.cat || '') === value);
+  const values = LIST ? LIST.values : [];
+  const sections = [...new Set(values.map(v => v.heading))].map(title => ({ title, values: values.filter(v => v.heading === title) }));
+  $('rail').replaceChildren(categoryButton(null), ...sections.flatMap(s => [...(s.title ? [make('h2', '', s.title)] : []), ...s.values.map(categoryButton)]));
+  const option = (label, slug) => new Option(`${label}（${countWith({ cat: slug || null })}）`, slug, false, (state.cat || '') === slug);
   $('cat-select').replaceChildren(option('すべて', ''), ...sections.map(s => {
     const group = make('optgroup');
-    group.label = s.title;
-    group.append(...s.names.map(n => option(n, n)));
+    group.label = s.title || 'カテゴリー';
+    group.append(...s.values.map(v => option(v.name, v.slug)));
     return group;
   }));
 }
 
-function toggleTag(group, id) {
-  const now = state.tags[group.key] || [];
-  state.tags = { ...state.tags, [group.key]: now.includes(id) ? now.filter(x => x !== id) : [...now, id] };
+function toggleTag(group, slug) {
+  const now = state.tags[group.id] || [];
+  state.tags = { ...state.tags, [group.id]: now.includes(slug) ? now.filter(x => x !== slug) : [...now, slug] };
   commit();
 }
 
-function tagOption(group, term) {
-  const checked = (state.tags[group.key] || []).includes(term.id);
-  const count = countWith({ tags: { ...state.tags, [group.key]: [term.id] } });
+function tagOption(group, value) {
+  const checked = (state.tags[group.id] || []).includes(value.slug);
+  const count = countWith({ tags: { ...state.tags, [group.id]: [value.slug] } });
   const label = make('label', `tag-option${count ? '' : ' zero'}`);
   const input = make('input');
   input.type = 'checkbox';
   input.checked = checked;
-  input.dataset.focus = `tag:${group.key}:${term.id}`;
-  input.addEventListener('change', () => toggleTag(group, term.id));
-  label.append(input, make('span', '', term.name), make('span', 'n', `${count}件`));
+  input.dataset.focus = `tag:${group.id}:${value.slug}`;
+  input.addEventListener('change', () => toggleTag(group, value.slug));
+  label.append(input, make('span', '', value.name), make('span', 'n', `${count}件`));
   return label;
 }
 
 function renderTags() {
-  const chosen = GROUPS.flatMap(g => g.terms.filter(t => (state.tags[g.key] || []).includes(t.id)).map(t => ({ g, t })));
+  const chosen = GROUPS.flatMap(g => g.values.filter(t => (state.tags[g.id] || []).includes(t.slug)).map(t => ({ g, t })));
   $('tag-button').textContent = `タグ${chosen.length ? `（${chosen.length}）` : ''} ▾`;
   $('tag-button').classList.toggle('active', chosen.length > 0);
   $('tag-chips').replaceChildren(...chosen.map(({ g, t }) => {
     const chip = make('button', 'tag-chip', `${g.name}: ${t.name} ×`);
     chip.type = 'button';
     chip.setAttribute('aria-label', `${g.name}「${t.name}」を外す`);
-    chip.addEventListener('click', () => { toggleTag(g, t.id); $('tag-button').focus(); });
+    chip.addEventListener('click', () => { toggleTag(g, t.slug); $('tag-button').focus(); });
     return chip;
   }));
   $('tag-groups').replaceChildren(...GROUPS.map(g => {
     const set = make('fieldset');
     const options = make('div', 'tag-options');
-    options.append(...g.terms.map(t => tagOption(g, t)));
+    options.append(...g.values.map(t => tagOption(g, t)));
     set.append(make('legend', '', g.name), options);
     return set;
   }));
@@ -3140,12 +2881,11 @@ async function copy(r, btn) {
 
 function card(r) {
   // 目立たせる順は、種類、扱い、カテゴリー、ほかのタグ。カテゴリーとほかのタグは合わせて 3 つまで出し、残りは件数にする。
-  const names = key => GROUPS.filter(g => g.key === key).flatMap(g => g.terms.filter(t => idsOf(r, g).includes(t.id)).map(t => t.name));
-  const words = [...r.cats, ...names('topics'), ...names('mechanisms'), ...names('tools')];
+  const words = CARD_AXES.flatMap(a => r.terms[a.id] || []);
   const rest = words.length - 3;
   const tags = [
-    ...names('resourceTypes').map(n => `<span class="tag kind">${esc(n)}</span>`),
-    ...names('handling').map(n => `<span class="tag ai">${esc(n)}</span>`),
+    ...(r.terms.type || []).map(n => `<span class="tag kind">${esc(n)}</span>`),
+    ...(r.terms.handling || []).map(n => `<span class="tag ai">${esc(n)}</span>`),
     words.length ? `<span class="words">${esc(words.slice(0, 3).join('・'))}${rest > 0 ? ` ほか ${rest}` : ''}</span>` : '',
     isStale(r) ? '<span class="freshness-badge">登録から90日超</span>' : '',
   ].join('');
@@ -3185,7 +2925,7 @@ function commit(replace) {
   state.visibleCount = PAGE_SIZE;
   const params = new URLSearchParams();
   if (state.cat) params.set('cat', state.cat);
-  GROUPS.forEach(g => (state.tags[g.key] || []).forEach(id => params.append(g.param, id)));
+  GROUPS.forEach(g => (state.tags[g.id] || []).forEach(slug => params.append(g.id, slug)));
   if (state.keyword) params.set('q', state.keyword);
   const query = params.toString();
   try {
@@ -3200,25 +2940,24 @@ function clearAll() {
   commit();
 }
 
-// 語の id か名前を、今の id に直す。使わなくなった語は、移した先の語にする
-function resolveTerm(group, value) {
-  const term = group.all.find(t => t.id === value || t.name === value);
-  const id = term?.retired ? term.movedTo : term?.id;
-  return group.terms.some(t => t.id === id) ? id : null;
+// URL の値を slug に直す。slug のほかに、名前と、変える前の名前(別名)でも開ける
+function slugOf(axis, text) {
+  const hit = axis.values.find(v => v.slug === text || v.name === text) || axis.values.find(v => v.aliases.includes(text));
+  return hit ? hit.slug : null;
 }
+
+// 前の版の URL の名前。theme の値は、カテゴリーか、話題か、扱いに分かれた
+const OLD_PARAMS = { cat: ['theme'], topic: ['theme'], handling: ['theme'], mechanism: ['use'] };
 
 function loadStateFromUrl() {
   const params = new URLSearchParams(location.search);
-  const read = param => params.getAll(param).flatMap(v => v.split(','));
-  const old = params.get('theme');
+  const read = axis => {
+    const values = [axis.id, ...(OLD_PARAMS[axis.id] || [])].flatMap(p => params.getAll(p)).flatMap(v => v.split(','));
+    return [...new Set(values.map(v => slugOf(axis, v)).filter(Boolean))];
+  };
   state = emptyState();
-  const cat = params.get('cat') || OLD_CATEGORY[old];
-  if (CATEGORIES.some(c => c.name === cat)) state.cat = cat;
-  GROUPS.forEach(g => {
-    const values = [...read(g.param), ...(g.param === 'mechanism' ? read('use') : []), ...(old && ['topic', 'handling'].includes(g.param) ? [old] : [])];
-    const ids = [...new Set(values.map(v => resolveTerm(g, v)).filter(Boolean))];
-    if (ids.length) state.tags[g.key] = ids;
-  });
+  if (LIST) state.cat = read(LIST)[0] || null;
+  GROUPS.forEach(g => { const slugs = read(g); if (slugs.length) state.tags[g.id] = slugs; });
   state.keyword = params.get('q') || '';
   $('search').value = state.keyword;
 }

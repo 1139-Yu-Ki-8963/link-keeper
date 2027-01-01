@@ -11,7 +11,7 @@ import path from 'node:path';
 import { article, makeRepo, writeRecords } from './fixture.mjs';
 
 const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'link-keeper-test-'));
-const ledger = (work) => fs.readFileSync(path.join(work, 'docs', 'リソース蓄積簿.md'), 'utf8');
+const ledger = (work) => fs.readFileSync(path.join(work, 'data', 'links.sql'), 'utf8');
 const NEW = 'https://example.com/new';
 try {
   const r = makeRepo(tmp);
@@ -20,9 +20,9 @@ try {
   assert.notEqual(normalizeUrl('https://example.com/a?id=1'), normalizeUrl('https://example.com/a?id=2'), '意味のある引数は残す');
   assert.equal(normalizeUrl('ftp://example.com/a'), null);
   const before = ledger(r.work);
-  fs.writeFileSync(path.join(r.work, 'build.cjs'), 'process.exit(1);\n');
+  fs.writeFileSync(path.join(r.work, 'scripts', 'build-catalog.mjs'), 'process.exit(1);\n');
   process.env.npm_config_cache = path.join(tmp, 'npm-cache');
-  assert.throws(() => appendAndBuild(r.work, [article(NEW)]));
+  await assert.rejects(() => appendAndBuild(r.work, [article(NEW)]));
   assert.equal(ledger(r.work), before, '追記は元に戻る');
   console.log('ledger.test.mjs: すべて合格');
 } finally {
